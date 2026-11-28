@@ -1,0 +1,51 @@
+# Lance chat_danse.py sur Kaggle (GPU T4), attend la fin et recupere les fichiers.
+# Usage (GitHub Actions) : python chats/kaggle/orchestre.py  ->  ecrit dans sortie/
+import os, json, time, shutil, sys
+from kaggle.api.kaggle_api_extended import KaggleApi
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+L = json.load(open(os.path.join(ICI, "lancer.json")))
+SORTIE = os.path.abspath("sortie"); os.makedirs(SORTIE, exist_ok=True)
+J = open(os.path.join(SORTIE, "orchestre.txt"), "a")
+def log(*a):
+    m = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a); print(m, flush=True); J.write(m + "\n"); J.flush()
+
+api = KaggleApi(); api.authenticate()
+user = api.config_values.get("username")
+log("compte kaggle:", user)
+slug = "chat-danse"
+ref = f"{user}/{slug}"
+
+d = "/tmp/kernel"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
+code = open(os.path.join(ICI, "chat_danse.py")).read()
+entete = "import os, json\nos.environ['CHAT_PARAMS'] = " + repr(json.dumps(L.get("params", {}))) + "\n"
+open(f"{d}/chat_danse.py", "w").write(entete + code)
+json.dump({"id": ref, "title": slug, "code_file": "chat_danse.py", "language": "python", "kernel_type": "script",
+           "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
+           "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open(f"{d}/kernel-metadata.json", "w"))
+
+r = api.kernels_push(d, timeout=str(6 * 3600))
+log("push:", getattr(r, "url", r), getattr(r, "error", ""))
+if getattr(r, "error", None):
+    sys.exit(1)
+
+time.sleep(60)
+debut = time.time(); etat = "?"
+while time.time() - debut < 5.6 * 3600:
+    try:
+        s = api.kernels_status(ref)
+        etat = str(getattr(s, "status", s)).lower()
+        msg = getattr(s, "failure_message", "") or ""
+    except Exception as e:
+        etat, msg = "erreur-statut", str(e)
+    log("statut:", etat, msg)
+    if any(k in etat for k in ["complete", "error", "cancel"]):
+        break
+    time.sleep(120)
+
+try:
+    api.kernels_output(ref, SORTIE, force=True, quiet=False)
+except Exception as e:
+    log("sortie impossible:", e)
+log("fichiers:", os.listdir(SORTIE))
+log("FIN statut:", etat)

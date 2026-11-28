@@ -1,0 +1,127 @@
+# Kaggle (GPU T4) : fait danser un chat realiste avec les mouvements d'une video.
+# Wan 2.2 Animate 14B (GGUF Q4) via diffusers, mode "animate" (le chat garde SON decor).
+# Parametres lus dans params.json (meme dossier) ou valeurs par defaut.
+import os, sys, json, subprocess, time, glob, shutil, types
+
+T0 = time.time()
+OUT = "/kaggle/working"
+WORK = "/tmp/w"
+os.makedirs(WORK, exist_ok=True)
+LOG = open(f"{OUT}/journal.txt", "a")
+
+def log(*a):
+    msg = f"[{int(time.time()-T0):5d}s] " + " ".join(str(x) for x in a)
+    print(msg, flush=True); LOG.write(msg + "\n"); LOG.flush()
+
+def sh(cmd):
+    log("$", cmd)
+    r = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    if r.returncode:
+        log("ERREUR", r.stdout[-3000:], r.stderr[-3000:])
+        raise SystemExit(r.returncode)
+    return r.stdout
+
+P = {
+    "video": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4",
+    "image": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png",
+    "debut_s": 0.0, "duree_s": 4.0,
+    "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion",
+    "steps": 20, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf",
+    "aire": [480, 832], "fps": 30, "seed": 42,
+}
+try:
+    here = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    here = os.getcwd()
+for cand in [os.path.join(here, "params.json"), "/kaggle/input/params.json"]:
+    if os.path.exists(cand):
+        P.update(json.load(open(cand))); break
+P_JSON = os.environ.get("CHAT_PARAMS")
+if P_JSON:
+    P.update(json.loads(P_JSON))
+log("params", json.dumps(P))
+
+# ---------- 1. installation ----------
+sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
+sh("pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' "
+   "decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict")
+from huggingface_hub import hf_hub_download, snapshot_download
+
+# ---------- 2. telechargements ----------
+sh(f"curl -sL -o {WORK}/src_full.mp4 '{P['video']}'")
+sh(f"curl -sL -o {WORK}/ref_img '{P['image']}'")
+sh(f"ffmpeg -v error -y -ss {P['debut_s']} -t {P['duree_s']} -i {WORK}/src_full.mp4 -an -r {P['fps']} {WORK}/src.mp4")
+from PIL import Image
+Image.open(f"{WORK}/ref_img").convert("RGB").save(f"{WORK}/ref.png")
+
+sh(f"git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 {WORK}/Wan2.2")
+ck = snapshot_download("Wan-AI/Wan2.2-Animate-14B", allow_patterns=["process_checkpoint/det/*", "process_checkpoint/pose2d/*"], local_dir=f"{WORK}/ck")
+log("process_checkpoint ok")
+
+# ---------- 3. pre-traitement (pose + visage) ----------
+# sam2 n'est utile qu'en mode "remplacement" : on le remplace par un faux module.
+for name in ["sam2", "sam2.modeling", "sam2.modeling.sam", "sam2.modeling.sam.transformer"]:
+    sys.modules[name] = types.ModuleType(name)
+fake = types.ModuleType("sam_utils"); fake.build_sam2_video_predictor = lambda *a, **k: None
+sys.modules["sam_utils"] = fake
+sys.path.insert(0, f"{WORK}/Wan2.2/wan/modules/animate/preprocess")
+from process_pipepline import ProcessPipeline
+pp = ProcessPipeline(det_checkpoint_path=f"{WORK}/ck/process_checkpoint/det/yolov10m.onnx",
+                     pose2d_checkpoint_path=f"{WORK}/ck/process_checkpoint/pose2d/vitpose_h_wholebody.onnx",
+                     sam_checkpoint_path=None, flux_kontext_path=None)
+pre = f"{WORK}/pre"; os.makedirs(pre, exist_ok=True)
+pp(video_path=f"{WORK}/src.mp4", refer_image_path=f"{WORK}/ref.png", output_path=pre,
+   resolution_area=P["aire"], fps=P["fps"], retarget_flag=False, use_flux=False, replace_flag=False)
+log("pretraitement ok", os.listdir(pre))
+del pp
+import gc, torch; gc.collect(); torch.cuda.empty_cache()
+for f in ["src_pose.mp4", "src_face.mp4"]:
+    if os.path.exists(f"{pre}/{f}"): shutil.copy(f"{pre}/{f}", f"{OUT}/{f}")
+
+# ---------- 4. generation ----------
+from diffusers import WanAnimatePipeline, WanAnimateTransformer3DModel, GGUFQuantizationConfig
+from diffusers.utils import load_video, load_image, export_to_video
+from transformers import UMT5EncoderModel, AutoTokenizer
+
+REPO = "Wan-AI/Wan2.2-Animate-14B-Diffusers"
+gg = hf_hub_download("QuantStack/Wan2.2-Animate-14B-GGUF", P["gguf"])
+log("gguf telecharge")
+
+# texte -> embeddings sur CPU en bf16 (le T5 deborde en fp16), puis on libere la memoire
+tok = AutoTokenizer.from_pretrained(REPO, subfolder="tokenizer")
+te = UMT5EncoderModel.from_pretrained(REPO, subfolder="text_encoder", torch_dtype=torch.bfloat16)
+def enc(txt):
+    t = tok([txt], padding="max_length", max_length=512, truncation=True, add_special_tokens=True, return_attention_mask=True, return_tensors="pt")
+    with torch.no_grad():
+        e = te(t.input_ids, t.attention_mask).last_hidden_state
+    n = int(t.attention_mask.sum())
+    e = e[:, :n]
+    e = torch.cat([e, e.new_zeros(1, 512 - n, e.shape[-1])], dim=1)
+    return e.to(torch.float16)
+pe = enc(P["prompt"])
+del te; gc.collect()
+log("texte encode")
+
+dt = torch.float16
+tr = WanAnimateTransformer3DModel.from_single_file(gg, quantization_config=GGUFQuantizationConfig(compute_dtype=dt),
+                                                   config=REPO, subfolder="transformer", torch_dtype=dt)
+pipe = WanAnimatePipeline.from_pretrained(REPO, transformer=tr, text_encoder=None, torch_dtype=dt)
+pipe.vae.to(torch.float32)
+pipe.enable_model_cpu_offload()
+try: pipe.vae.enable_tiling()
+except Exception as e: log("tiling vae indisponible", e)
+log("pipeline charge")
+
+pose = load_video(f"{pre}/src_pose.mp4"); face = load_video(f"{pre}/src_face.mp4")
+ref = load_image(f"{WORK}/ref.png")
+h, w = pose[0].height, pose[0].width
+log("frames", len(pose), "taille", w, h)
+seg = 77
+def cb(p, i, t, kw):
+    log(f"etape {i+1}"); return kw
+out = pipe(image=ref, pose_video=pose, face_video=face, prompt_embeds=pe, height=h, width=w,
+           segment_frame_length=seg, num_inference_steps=P["steps"], mode="animate", guidance_scale=1.0,
+           generator=torch.Generator("cpu").manual_seed(P["seed"]), callback_on_step_end=cb, output_type="np").frames[0]
+export_to_video(out, f"{WORK}/chat_brut.mp4", fps=P["fps"])
+sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 {OUT}/chat.mp4")
+log("FINI", f"{(time.time()-T0)/60:.1f} min")
