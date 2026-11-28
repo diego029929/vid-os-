@@ -15,7 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q kaggle
+      - run: pip install -q kaggle six
+      - name: Verifier la cle
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p sortie
+          if [ -z "$KAGGLE_API_TOKEN" ]; then echo "CLE KAGGLE ABSENTE (secret KAGGLE_API_TOKEN vide)" | tee sortie/orchestre.txt; exit 1; fi
+          echo "cle presente, ${#KAGGLE_API_TOKEN} caracteres"
       - name: Lancer sur Kaggle et attendre
         env:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
@@ -26,6 +33,7 @@ jobs:
           NOM=$(python -c "import json;print(json.load(open('chats/kaggle/lancer.json'))['nom'])")
           DEST=/tmp/res/$NOM-$(date -u +%Y%m%d-%H%M)
           mkdir -p $DEST && cp -r sortie/. $DEST/ 2>/dev/null || true
+          echo "run ${{ github.run_id }}" > $DEST/run.txt
           find $DEST -size +95M -delete
           git config user.name "chat-bot"; git config user.email "actions@users.noreply.github.com"
           git fetch origin chats-sorties && git checkout chats-sorties || git checkout --orphan chats-sorties
