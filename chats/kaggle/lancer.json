@@ -1,0 +1,7 @@
+{
+  "nom": "test-1",
+  "params": {
+    "duree_s": 4.0,
+    "steps": 20
+  }
+}
