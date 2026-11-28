@@ -2,6 +2,7 @@
 # Wan 2.2 Animate 14B (GGUF Q4) via diffusers, mode "animate" (le chat garde SON decor).
 # Parametres lus dans params.json (meme dossier) ou valeurs par defaut.
 import os, sys, json, subprocess, time, glob, shutil, types
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 T0 = time.time()
 OUT = "/kaggle/working"
@@ -107,7 +108,11 @@ tr = WanAnimateTransformer3DModel.from_single_file(gg, quantization_config=GGUFQ
                                                    config=REPO, subfolder="transformer", torch_dtype=dt)
 pipe = WanAnimatePipeline.from_pretrained(REPO, transformer=tr, text_encoder=None, torch_dtype=dt)
 pipe.vae.to(torch.float32)
-pipe.enable_model_cpu_offload()
+# Le modele (10,6 Go) + les calculs ne tiennent pas dans les 15 Go du T4 :
+# les poids restent en memoire normale et passent sur le GPU bloc par bloc.
+tr.enable_group_offload(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"),
+                        offload_type="block_level", num_blocks_per_group=2, use_stream=True)
+pipe.image_encoder.to("cuda"); pipe.vae.to("cuda")
 try: pipe.vae.enable_tiling()
 except Exception as e: log("tiling vae indisponible", e)
 log("pipeline charge")
@@ -115,7 +120,7 @@ log("pipeline charge")
 pose = load_video(f"{pre}/src_pose.mp4"); face = load_video(f"{pre}/src_face.mp4")
 ref = load_image(f"{WORK}/ref.png")
 h, w = pose[0].height, pose[0].width
-log("frames", len(pose), "taille", w, h)
+log("frames", len(pose), "taille", w, h, "memoire GPU", torch.cuda.memory_allocated()//2**20, "Mo")
 seg = 77
 def cb(p, i, t, kw):
     log(f"etape {i+1}"); return kw
