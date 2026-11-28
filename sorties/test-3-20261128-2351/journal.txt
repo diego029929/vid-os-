@@ -1,0 +1,13 @@
+[    0s] params {"video": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4", "image": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png", "debut_s": 0.0, "duree_s": 4.0, "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion", "steps": 20, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf", "aire": [480, 832], "fps": 30, "seed": 42}
+[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv
+[    0s] $ pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict
+[   44s] $ curl -sL -o /tmp/w/src_full.mp4 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4'
+[   45s] $ curl -sL -o /tmp/w/ref_img 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png'
+[   46s] $ ffmpeg -v error -y -ss 0.0 -t 4.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4
+[   49s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2
+[   75s] process_checkpoint ok
+[  180s] pretraitement ok ['src_pose.mp4', 'src_ref.png', 'src_face.mp4']
+[  298s] gguf telecharge
+[  474s] texte encode
+[  534s] pipeline charge
+[  535s] frames 120 taille 480 800
