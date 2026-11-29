@@ -105,6 +105,18 @@ pre = f"{WORK}/pre"; os.makedirs(pre, exist_ok=True)
 pp(video_path=f"{WORK}/src.mp4", refer_image_path=f"{WORK}/ref.png", output_path=pre,
    resolution_area=P["aire"], fps=P["fps"], retarget_flag=False, use_flux=False, replace_flag=REPLACE)
 log("pretraitement ok", os.listdir(pre))
+if REPLACE and P.get("logos"):
+    # la ou le pseudo TikTok a ete efface (trace floue), on demande au modele de redessiner le decor
+    import imageio.v3 as iio, numpy as np
+    m = iio.imread(f"{pre}/src_mask.mp4")
+    n, mh, mw = m.shape[0], m.shape[1], m.shape[2]
+    for t0, t1, fx, fy, fw, fh in P["logos"]:
+        a, b = int(t0 * P["fps"]), min(n, int(t1 * P["fps"]) + 1)
+        x0, y0 = max(0, int(fx * mw) - 4), max(0, int(fy * mh) - 4)
+        x1, y1 = min(mw, int((fx + fw) * mw) + 4), min(mh, int((fy + fh) * mh) + 4)
+        m[a:b, y0:y1, x0:x1] = 255
+    iio.imwrite(f"{pre}/src_mask.mp4", m, fps=P["fps"], codec="libx264", quality=10)
+    log("zones du pseudo ajoutees au masque", len(P["logos"]))
 del pp
 import gc, torch; gc.collect(); torch.cuda.empty_cache()
 for f in ["src_pose.mp4", "src_face.mp4", "src_mask.mp4"]:

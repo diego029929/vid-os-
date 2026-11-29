@@ -49,5 +49,8 @@ for z, a, b in [("G", 0, bascule), ("D", bascule, len(fr))]:
         filtres.append(f"delogo=x={bx[0]}:y={bx[1]}:w={bx[2]}:h={bx[3]}:enable='between(t,{t0:.2f},{t1:.2f})'")
         logs.append((z, round(t0, 1), round(t1, 1), bx))
 print("fin", round(fin, 2), "logos", logs)
+# boites a faire redessiner par le modele (mode remplacement) : [debut, fin, x, y, l, h] en fraction de l'image
+json.dump({"logos": [[t0, t1, bx[0] / W, bx[1] / H, bx[2] / W, bx[3] / H] for _, t0, t1, bx in logs]},
+          open(dst + ".json", "w"))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-t", f"{fin:.2f}", "-vf", ",".join(filtres) or "null",
                 "-c:v", "libx264", "-crf", "16", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", dst], check=True)
