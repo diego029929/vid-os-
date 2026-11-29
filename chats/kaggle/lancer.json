@@ -1,7 +1,8 @@
 {
-  "nom": "test-4",
+  "nom": "test-5-rapide-10s",
   "params": {
-    "duree_s": 4.0,
-    "steps": 20
+    "duree_s": 10.0,
+    "steps": 6,
+    "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
   }
 }
