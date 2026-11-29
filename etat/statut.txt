@@ -1,1 +1,1 @@
-diediefer/chat-danse has status "KernelWorkerStatus.COMPLETE"
+diediefer/chat-danse has status "KernelWorkerStatus.RUNNING"
