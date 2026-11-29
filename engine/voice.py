@@ -222,8 +222,30 @@ def engine_name():
     return "piper" if os.path.exists(MODEL) else "espeak"
 
 
+def _cache_path(text):
+    # 29/11 : VOICE_CACHE=<dossier> garde chaque phrase déjà générée (même texte, retry, voix, réglages)
+    # → le pré-contrôle Whisper phrase par phrase et le rendu final utilisent exactement le même audio
+    d = os.environ.get("VOICE_CACHE")
+    if not d:
+        return None
+    import hashlib
+    key = "|".join(map(str, (engine_name(), text, RETRY, os.path.basename(CB_REF), CB_EXAG, CB_CFG, TEMPO)))
+    os.makedirs(d, exist_ok=True)
+    return os.path.join(d, hashlib.sha1(key.encode()).hexdigest() + ".npy")
+
+
 def synth(text):
     """Renvoie l'audio (float32, 44,1 kHz) de la phrase."""
+    cp = _cache_path(text)
+    if cp and os.path.exists(cp):
+        return np.load(cp)
+    audio = _synth_raw(text)
+    if cp:
+        np.save(cp, audio)
+    return audio
+
+
+def _synth_raw(text):
     audio, rate = {"chatterbox": _synth_chatterbox, "parler": _synth_parler, "piper": _synth_piper, "pocket": _synth_pocket}.get(engine_name(), _synth_espeak)(clean(text))
     if rate != SR:
         x = np.linspace(0, len(audio) - 1, int(len(audio) * SR / rate))

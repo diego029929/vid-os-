@@ -22,3 +22,21 @@
 - Programmées (TikTok) : argent-004 prix barrés 10:00 (6b0a5edb4b2df15c6e3fc1ff, 58,5 s), argent-005 dates DLC/DDM
   18:00 (6b0a67046b8a90c3c4fad020, 64,6 s), argent-006 chauffage 20:00 (6b0a6c8e8b05506a21e12cb6, 63,5 s).
 - À comparer demain : rétention à 2 s des vidéos du 28/11 (gros plan « zoom ») contre 23-31 % le 27/11.
+
+## 29/11/2026 (stats relevées à 5 h 30 ; synchro Zernio de 1 h 27, donc les vidéos de 18 h et 20 h du 28/11 n'ont que quelques heures)
+- Compte TikTok : connecté, pas de reconnexion. Les 3 posts du 28/11 sont `published` (aucun `failed`).
+- argent-004 prix barrés (10:00) : 199 vues, 2 likes, temps moyen 3,0 s, complétion 0,9 %, 18 % encore là à 2 s.
+- argent-005 dates DLC/DDM (18:00) : 184 vues, 0 like, temps moyen 3,9 s, complétion 0,9 %, 27 % à 2 s.
+- argent-006 chauffage (20:00) : 176 vues, 1 enregistrement, temps moyen 2,7 s, complétion 0,5 %, 24 % à 2 s.
+- Vidéos du 27/11 (2 jours) : 671 / 205 / 192 vues, toujours 0 abonné, 0 commentaire, 0 partage.
+- Le gros plan « zoom » du 28/11 n'a PAS amélioré le début : 18-27 % restent à 2 s (contre 23-32 % le 27/11).
+  99 % des vues viennent du « Pour toi » et 98 % de non-abonnés : TikTok teste bien les vidéos, mais les gens
+  partent tout de suite.
+- 6 vidéos notées : tiers du haut (temps moyen) = veilles 4,7 s, DLC 3,9 s, abonnements 3,9 s ; tiers du bas =
+  chauffage 2,7 s, prix barrés 3,0 s. Écarts trop petits (1-2 s) pour conclure sur les sujets ; le problème
+  commun est la 1re image.
+- Ajustement du jour (option recommandée à Fio le 28/11 au soir, en attendant sa réponse : « décors de l'horreur +
+  voix d'homme ») : retour aux décors de nuit animés (`ambiance` `nuit`/`bleu` au lieu de `jour`), pluie / neige,
+  perso en action dès la 1re image (`sonne`, `marche`, `peur` + gros plan) au lieu d'une notification seule,
+  6 à 7 décors différents par vidéo. Sujets d'actualité (Cyber Monday du 30/11) et du quotidien (forfait, assurance).
+- À comparer demain : rétention à 2 s des vidéos du 29/11 (perso en action) contre 18-32 % avant.

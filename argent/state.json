@@ -5,7 +5,7 @@
   "18:00",
   "20:00"
  ],
- "next_episode": 7,
+ "next_episode": 10,
  "published": [
   {
    "file": "episodes/argent/argent-001.json",
@@ -81,6 +81,45 @@
    "format": "astuce",
    "ambiance": "jour",
    "cadre_accroche": "zoom"
+  },
+  {
+   "file": "episodes/argent/argent-007.json",
+   "date": "2026-11-29",
+   "creneau": "10:00",
+   "sujet": "promos / Cyber Monday (attendre avant d'acheter)",
+   "title": "La promo de demain peut attendre",
+   "accroche": "perso_notif_promo",
+   "texte_accroche": "Moins 50 %… dernières heures ⏳",
+   "zernio_id": "6b0bb2d92e230540a328bff3",
+   "format": "astuce",
+   "ambiance": "bleu",
+   "style_visuel": "décors de nuit + perso en action (option recommandée du 28/11)"
+  },
+  {
+   "file": "episodes/argent/argent-008.json",
+   "date": "2026-11-29",
+   "creneau": "18:00",
+   "sujet": "forfait mobile (comparer, RIO 3179)",
+   "title": "Ton forfait mobile, tu l'as comparé quand ?",
+   "accroche": "perso_rue_forfait",
+   "texte_accroche": "Ton forfait, comparé quand ? 📱",
+   "zernio_id": "6b0bb70c3205bd599517324e",
+   "format": "astuce",
+   "ambiance": "nuit",
+   "style_visuel": "décors de nuit + perso en action (option recommandée du 28/11)"
+  },
+  {
+   "file": "episodes/argent/argent-009.json",
+   "date": "2026-11-29",
+   "creneau": "20:00",
+   "sujet": "assurance téléphone en double",
+   "title": "Ton téléphone est peut-être assuré deux fois",
+   "accroche": "perso_peur_assurance",
+   "texte_accroche": "Assuré deux fois sans le savoir ? 🛡️",
+   "zernio_id": "6b0bb7f7de07b174599c54af",
+   "format": "astuce",
+   "ambiance": "nuit",
+   "style_visuel": "décors de nuit + perso en action (option recommandée du 28/11)"
   }
  ],
  "voix": {

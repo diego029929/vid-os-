@@ -1,0 +1,124 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "nuit",
+ "accroche": "perso_rue_forfait",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "17:58:00",
+ "heure_tel": "17:58",
+ "title": "Ton forfait mobile, tu l'as comparé quand ?",
+ "caption": "Ton forfait te coûte combien par mois ? Écris le chiffre 📱 #fyp #pourtoi #foryou #argent #economies #bonplan #forfaitmobile #operateur #telephone",
+ "texte_accroche": "Ton forfait, comparé quand ? 📱",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Ton forfait mobile, tu l'as comparé quand, la dernière *fois* ?",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true,
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Beaucoup de gens gardent le même forfait pendant des années, sans regarder.",
+   "tel": {
+    "type": "notif",
+    "app": "BANQUE",
+    "titre": "Prélèvement",
+    "texte": "Forfait mobile · −24,99 € (exemple)",
+    "heure": "17:58",
+    "date": "dimanche 29 novembre"
+   },
+   "cadre": "zoom"
+  },
+  {
+   "voice": "Pourtant, changer d'opérateur est simple, et tu gardes ton numéro.",
+   "vue": "salon",
+   "hero": "debout"
+  },
+  {
+   "voice": "Première astuce : regarde ce que tu consommes vraiment chaque mois.",
+   "regle": {
+    "n": 1,
+    "txt": "Regarde ta\nvraie conso"
+   }
+  },
+  {
+   "voice": "Si tu utilises très peu ton forfait, un petit forfait peut suffire.",
+   "tel": {
+    "type": "notif",
+    "app": "MON COMPTE",
+    "titre": "Consommation du mois",
+    "texte": "Internet : 8 Go utilisés sur 100 Go (exemple)",
+    "heure": "17:59",
+    "date": "dimanche 29 novembre"
+   },
+   "retry": 1
+  },
+  {
+   "voice": "Deuxième astuce : compare les offres une fois par an.",
+   "regle": {
+    "n": 2,
+    "txt": "Compare\nchaque année"
+   }
+  },
+  {
+   "voice": "Les opérateurs sortent souvent des offres moins chères pour les nouveaux clients.",
+   "vue": "station",
+   "hero": "marche"
+  },
+  {
+   "voice": "Troisième astuce : appelle le #trente et un, soixante-dix-neuf#. C'est gratuit.",
+   "regle": {
+    "n": 3,
+    "txt": "Appelle\nle 3179"
+   },
+   "retry": 2
+  },
+  {
+   "voice": "Tu reçois ton code RIO par message. Tu le donnes à ton nouvel opérateur.",
+   "tel": {
+    "type": "sms",
+    "de": "3179",
+    "lignes": [
+     "Ton code RIO :",
+     "07 P 3A1 B2C 4D5 (exemple)"
+    ]
+   }
+  },
+  {
+   "voice": "Pas besoin de résilier toi-même : l'ancien contrat s'arrête le jour du transfert.",
+   "vue": "chambre",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Dernière astuce : vérifie si tu as encore un engagement.",
+   "regle": {
+    "n": 4,
+    "txt": "Attention à\nl'engagement"
+   }
+  },
+  {
+   "voice": "Si oui, l'ancien opérateur peut te faire payer une partie des mois qui restent.",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Et si ton téléphone est bloqué, le déblocage est en principe gratuit après six mois.",
+   "vue": "salon",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Ton forfait, il te coûte combien par mois ? Écris le #chiffre#.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true,
+   "cadre": "pousse"
+  }
+ ]
+}

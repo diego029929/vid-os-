@@ -24,3 +24,11 @@ en fin de phrase (→ « console », ou « .com » avec retry 1) → « signaler
 Méthode qui a bien marché : pré-contrôler CHAQUE phrase avant le rendu (même graine que le rendu = texte + retry) avec
 Whisper medium, corriger, puis rendre une seule fois. Les chiffres que Whisper écrit en chiffres (« 7 % ») sont justes.
 Durée : ≈ 17 plans / 985 caractères = 72 s (trop long) ; 14-15 plans / 920-950 caractères = 58-65 s.
+
+29/11 : `VOICE_CACHE=<dossier>` (engine/voice.py) garde l'audio de chaque phrase : le pré-contrôle Whisper phrase par
+phrase et le rendu utilisent exactement le même son, sans tout régénérer. Mots / tournures à éviter : « Première astuce »
+seule (entendu « premier astuce » 2 fois) → « Pour commencer » ; « Toi, t'as… » en début de phrase (« Toi » avalé) →
+« Et toi, t'as… » ; « casse et vol » (→ « qu'à ces vols ») → « contre la casse et le vol » ; « relis ton assurance
+habitation. » en fin de phrase (fin avalée) ; « le trente et un, soixante-dix-neuf » (3179) : sortie floue, gardée
+avec retry 2 après comparaison de 4 tirages. Toujours retranscrire la vidéo finale entière : un mot juste seul peut
+sortir faux une fois collé aux autres.

@@ -1,0 +1,134 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "nuit",
+ "accroche": "perso_peur_assurance",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "19:58:00",
+ "heure_tel": "19:58",
+ "title": "Ton téléphone est peut-être assuré deux fois",
+ "caption": "Ton téléphone est assuré ? Réponds oui ou non 🛡️ #fyp #pourtoi #foryou #argent #economies #astuce #assurance #telephone #budget",
+ "texte_accroche": "Assuré deux fois sans le savoir ? 🛡️",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Tu paies peut-être deux fois pour assurer ton *téléphone*.",
+   "vue": "salon",
+   "hero": "peur",
+   "cadre": "gros",
+   "retry": 1
+  },
+  {
+   "voice": "Quand tu achètes un téléphone, on te propose souvent une assurance contre la casse et le vol.",
+   "tel": {
+    "type": "notif",
+    "app": "ASSURANCE MOBILE",
+    "titre": "Prélèvement mensuel",
+    "texte": "Assurance casse et vol · −9,99 € (exemple)",
+    "heure": "19:58",
+    "date": "dimanche 29 novembre"
+   },
+   "cadre": "zoom"
+  },
+  {
+   "voice": "Elle n'est jamais obligatoire : tu as le droit de dire non au magasin.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true
+  },
+  {
+   "voice": "Mais tu es peut-être déjà couvert ailleurs, sans le savoir.",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Pour commencer, regarde les garanties de ta carte bancaire.",
+   "regle": {
+    "n": 1,
+    "txt": "Regarde ta\ncarte bancaire"
+   }
+  },
+  {
+   "voice": "Selon la carte, elle peut couvrir certains achats payés avec, sous conditions.",
+   "tel": {
+    "type": "notif",
+    "app": "BANQUE",
+    "titre": "Garanties de ta carte",
+    "texte": "Achats payés avec la carte : selon conditions",
+    "heure": "19:59",
+    "date": "dimanche 29 novembre"
+   }
+  },
+  {
+   "voice": "Deuxième astuce : ton assurance habitation peut aussi te couvrir.",
+   "regle": {
+    "n": 2,
+    "txt": "Ton assurance\nhabitation"
+   }
+  },
+  {
+   "voice": "Elle couvre parfois le vol chez toi, ou l'incendie.",
+   "vue": "escalier",
+   "hero": "marche"
+  },
+  {
+   "voice": "Mais en général, pas la casse. Si c'est la casse qui te fait peur, l'assurance peut servir.",
+   "vue": "rue",
+   "hero": "debout",
+   "pluie": true
+  },
+  {
+   "voice": "Troisième astuce : tu changes d'avis ? Tu peux annuler dans les #quatorze jours#.",
+   "regle": {
+    "n": 3,
+    "txt": "14 jours pour\nannuler"
+   }
+  },
+  {
+   "voice": "Et même dans les trente jours, si tu l'as prise en achetant le téléphone.",
+   "tel": {
+    "type": "notif",
+    "app": "ASSURANCE MOBILE",
+    "titre": "Annulation possible",
+    "texte": "30 jours si prise avec le téléphone",
+    "heure": "20:00",
+    "date": "dimanche 29 novembre"
+   }
+  },
+  {
+   "voice": "Dernière astuce : après un an, tu peux résilier quand tu veux.",
+   "regle": {
+    "n": 4,
+    "txt": "Après un an :\nrésilie"
+   }
+  },
+  {
+   "voice": "Sans frais et sans te justifier. Il suffit d'écrire à l'assureur.",
+   "vue": "chambre",
+   "hero": "debout",
+   "cadre": "pousse",
+   "retry": 1
+  },
+  {
+   "voice": "Avant de payer chaque mois, vérifie que tu n'es pas déjà couvert.",
+   "tel": {
+    "type": "notif",
+    "app": "ASSURANCE MOBILE",
+    "titre": "Prélèvement mensuel",
+    "texte": "Assurance casse et vol · −9,99 € (exemple)",
+    "heure": "20:01",
+    "date": "dimanche 29 novembre"
+   }
+  },
+  {
+   "voice": "Toi, ton téléphone est assuré ? Réponds #oui# ou #non#.",
+   "vue": "salon",
+   "hero": "peur",
+   "cadre": "gros"
+  }
+ ]
+}

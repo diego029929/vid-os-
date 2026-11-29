@@ -1,0 +1,116 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "bleu",
+ "accroche": "perso_notif_promo",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "09:58:00",
+ "heure_tel": "09:58",
+ "title": "La promo de demain peut attendre",
+ "caption": "T'as déjà regretté un achat en promo ? Réponds oui ou non 🛍️ #fyp #pourtoi #foryou #argent #economies #astuce #cybermonday #promo #achatimpulsif",
+ "texte_accroche": "Moins 50 %… dernières heures ⏳",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Ton téléphone vibre : moins cinquante pour cent, dernières *heures*.",
+   "vue": "chambre",
+   "hero": "sonne",
+   "neige": true
+  },
+  {
+   "voice": "Ce compte à rebours est fait exprès, pour te pousser à acheter vite.",
+   "tel": {
+    "type": "notif",
+    "app": "PROMO",
+    "titre": "−50 % · Dernières heures",
+    "texte": "Plus que 02:59:41 pour en profiter",
+    "heure": "09:58",
+    "date": "dimanche 29 novembre"
+   },
+   "cadre": "zoom"
+  },
+  {
+   "voice": "Avant le Cyber Monday, voici comment ne pas te faire avoir.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true
+  },
+  {
+   "voice": "Première astuce : mets l'article dans le panier, et attends un jour entier.",
+   "regle": {
+    "n": 1,
+    "txt": "Attends\n24 heures"
+   }
+  },
+  {
+   "voice": "Si le lendemain tu n'y penses plus, c'est que tu n'en avais pas #besoin#.",
+   "vue": "salon",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Deuxième astuce : pour un gros achat, attends trente jours.",
+   "regle": {
+    "n": 2,
+    "txt": "La règle\ndes 30 jours"
+   }
+  },
+  {
+   "voice": "Note-le dans une liste, avec la date. Beaucoup d'envies passent toutes seules.",
+   "tel": {
+    "type": "notif",
+    "app": "NOTES",
+    "titre": "Liste d'envies",
+    "texte": "Casque audio · noté le 29 novembre",
+    "heure": "09:59",
+    "date": "dimanche 29 novembre"
+   }
+  },
+  {
+   "voice": "Troisième astuce : compte le prix en heures de travail.",
+   "regle": {
+    "n": 3,
+    "txt": "Le prix en\nheures de travail"
+   }
+  },
+  {
+   "voice": "Exemple : si tu gagnes dix euros de l'heure, cent euros, c'est dix heures de travail. Ça vaut le coup ?",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Dernière astuce : en ligne, tu as en général #quatorze jours# pour changer d'avis.",
+   "regle": {
+    "n": 4,
+    "txt": "14 jours pour\nchanger d'avis"
+   }
+  },
+  {
+   "voice": "C'est le droit de rétractation, après la livraison. Garde bien ta facture.",
+   "tel": {
+    "type": "notif",
+    "app": "COMMANDE",
+    "titre": "Colis livré",
+    "texte": "Tu as 14 jours pour changer d'avis",
+    "heure": "10:00",
+    "date": "dimanche 29 novembre"
+   }
+  },
+  {
+   "voice": "Et désabonne-toi des mails de promo : moins de tentations, moins de dépenses.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true
+  },
+  {
+   "voice": "Et toi, t'as déjà regretté un achat en promo ? Réponds #oui# ou #non#.",
+   "vue": "chambre",
+   "hero": "sonne",
+   "neige": true
+  }
+ ]
+}
