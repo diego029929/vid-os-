@@ -57,7 +57,13 @@ sh("pip uninstall -y -q torchao || true")  # torchao 0.10 de Kaggle bloque le ch
 from huggingface_hub import hf_hub_download, snapshot_download
 
 # ---------- 2. telechargements ----------
-sh(f"curl -sL -o {WORK}/src_full.mp4 '{P['video']}'")
+CLE = os.environ.get("CHAT_CLE", "")  # mot de passe des fichiers chiffres (.enc)
+if P["video"].endswith(".enc"):
+    # les videos de danse sont chiffrees dans le depot public (ce sont des videos d'autres personnes)
+    sh(f"curl -sL -o {WORK}/src_full.enc '{P['video']}'")
+    sh(f"openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHAT_CLE -in {WORK}/src_full.enc -out {WORK}/src_full.mp4")
+else:
+    sh(f"curl -sL -o {WORK}/src_full.mp4 '{P['video']}'")
 if P.get("image_prompt"):
     import urllib.parse
     q = urllib.parse.quote(P["image_prompt"])
@@ -166,4 +172,9 @@ if P.get("garder_son"):
        f"-map 0:v -map 1:a? -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest {OUT}/chat.mp4")
 else:
     sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 {OUT}/chat.mp4")
+if CLE:
+    # le resultat montre le decor d'origine : on le chiffre aussi avant qu'il passe par le depot public
+    sh(f"openssl enc -aes-256-cbc -pbkdf2 -pass env:CHAT_CLE -in {OUT}/chat.mp4 -out {OUT}/chat.mp4.enc")
+    for f in ["chat.mp4", "src_pose.mp4", "src_face.mp4", "src_mask.mp4"]:
+        if os.path.exists(f"{OUT}/{f}"): os.remove(f"{OUT}/{f}")
 log("FINI", f"{(time.time()-T0)/60:.1f} min")

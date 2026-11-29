@@ -25,7 +25,10 @@ ref = f"{user}/{slug}"
 
 d = "/tmp/kernel"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
 code = open(os.path.join(ICI, "chat_danse.py")).read()
-entete = "import os, json\nos.environ['CHAT_PARAMS'] = " + repr(json.dumps(L.get("params", {}))) + "\n"
+import hashlib
+cle = hashlib.sha256(("chats:" + os.environ.get("KAGGLE_API_TOKEN", "")).encode()).hexdigest()
+entete = ("import os, json\nos.environ['CHAT_PARAMS'] = " + repr(json.dumps(L.get("params", {}))) + "\n"
+          + "os.environ['CHAT_CLE'] = " + repr(cle) + "\n")
 open(f"{d}/chat_danse.py", "w").write(entete + code)
 json.dump({"id": ref, "title": slug, "code_file": "chat_danse.py", "language": "python", "kernel_type": "script",
            "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
