@@ -1,5 +1,5 @@
-diediefer/chat-danse-b has status "KernelWorkerStatus.QUEUED"
-resource  used   remaining  total   refreshAt                  
---------  -----  ---------  ------  -------------------------  
-GPU       7.94h  22.06h     30.00h  2026-12-05T00:00:00+00:00  
-TPU       0.00h  20.00h     20.00h  2026-12-05T00:00:00+00:00  
+diediefer/chat-danse-b has status "KernelWorkerStatus.RUNNING"
+resource  used    remaining  total   refreshAt                  
+--------  ------  ---------  ------  -------------------------  
+GPU       11.30h  18.70h     30.00h  2026-12-05T00:00:00+00:00  
+TPU       0.00h   20.00h     20.00h  2026-12-05T00:00:00+00:00  
