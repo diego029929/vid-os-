@@ -48,6 +48,7 @@ log("params", json.dumps(P))
 sh("nvidia-smi --query-gpu=name,memory.total --format=csv")
 sh("pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' "
    "decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict")
+sh("pip uninstall -y -q torchao || true")  # torchao 0.10 de Kaggle bloque le chargement des LoRA
 from huggingface_hub import hf_hub_download, snapshot_download
 
 # ---------- 2. telechargements ----------
