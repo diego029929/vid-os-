@@ -1,0 +1,22 @@
+19:49:59 compte kaggle: diediefer
+19:50:00 push: https://www.kaggle.com/code/diediefer/chat-danse-c 
+19:51:01 statut: kernelworkerstatus.queued 
+19:53:01 statut: kernelworkerstatus.queued 
+19:55:01 statut: kernelworkerstatus.queued 
+19:57:01 statut: kernelworkerstatus.queued 
+19:59:01 statut: kernelworkerstatus.queued 
+20:01:01 statut: kernelworkerstatus.queued 
+20:03:01 statut: kernelworkerstatus.queued 
+20:05:01 statut: kernelworkerstatus.queued 
+20:07:01 statut: kernelworkerstatus.queued 
+20:09:02 statut: kernelworkerstatus.queued 
+20:11:02 statut: kernelworkerstatus.queued 
+20:13:02 statut: kernelworkerstatus.queued 
+20:15:02 statut: kernelworkerstatus.queued 
+20:17:02 statut: kernelworkerstatus.queued 
+20:19:02 statut: kernelworkerstatus.queued 
+20:21:02 statut: kernelworkerstatus.queued 
+20:23:02 statut: kernelworkerstatus.queued 
+20:25:02 statut: kernelworkerstatus.queued 
+20:27:03 statut: kernelworkerstatus.queued 
+20:29:03 statut: kernelworkerstatus.queued 
