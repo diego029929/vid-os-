@@ -1,0 +1,55 @@
+[    0s] params {"video": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4", "image": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png", "debut_s": 0.0, "duree_s": 4.0, "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion", "steps": 20, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf", "aire": [480, 832], "fps": 30, "seed": 42}
+[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv
+[    0s] $ pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict
+[   48s] $ curl -sL -o /tmp/w/src_full.mp4 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4'
+[   48s] $ curl -sL -o /tmp/w/ref_img 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png'
+[   49s] $ ffmpeg -v error -y -ss 0.0 -t 4.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4
+[   52s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2
+[   77s] process_checkpoint ok
+[  147s] pretraitement ok ['src_pose.mp4', 'src_ref.png', 'src_face.mp4']
+[  193s] gguf telecharge
+[  364s] texte encode
+[  432s] pipeline charge
+[  433s] frames 120 taille 480 800 memoire GPU 1687 Mo
+[ 1104s] etape 1
+[ 1331s] etape 2
+[ 1559s] etape 3
+[ 1783s] etape 4
+[ 2009s] etape 5
+[ 2235s] etape 6
+[ 2455s] etape 7
+[ 2686s] etape 8
+[ 2912s] etape 9
+[ 3135s] etape 10
+[ 3358s] etape 11
+[ 3581s] etape 12
+[ 3810s] etape 13
+[ 4038s] etape 14
+[ 4268s] etape 15
+[ 4491s] etape 16
+[ 4709s] etape 17
+[ 4938s] etape 18
+[ 5161s] etape 19
+[ 5392s] etape 20
+[ 6299s] etape 1
+[ 6523s] etape 2
+[ 6737s] etape 3
+[ 6955s] etape 4
+[ 7176s] etape 5
+[ 7400s] etape 6
+[ 7618s] etape 7
+[ 7834s] etape 8
+[ 8055s] etape 9
+[ 8274s] etape 10
+[ 8495s] etape 11
+[ 8715s] etape 12
+[ 8931s] etape 13
+[ 9145s] etape 14
+[ 9374s] etape 15
+[ 9600s] etape 16
+[ 9825s] etape 17
+[10033s] etape 18
+[10243s] etape 19
+[10461s] etape 20
+[10699s] $ ffmpeg -v error -y -i /tmp/w/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 /kaggle/working/chat.mp4
+[10702s] FINI 178.4 min
