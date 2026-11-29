@@ -1,0 +1,108 @@
+[{"stream_name":"stdout","time":1.16082186,"data":"[    0s] params {\"video\": \"https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc\", \"image\": \"https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png\", \"debut_s\": 0.0, \"duree_s\": 60.0, \"prompt\": \"a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion\", \"steps\": 6, \"gguf\": \"Wan2.2-Animate-14B-Q4_K_S.gguf\", \"aire\": [480, 832], \"fps\": 30, \"seed\": 42, \"lora\": \"Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors\", \"lora_poids\": 1.0, \"mode\": \"replace\", \"garder_son\": true, \"image_prompt\": \"\"}\n"}
+,{"stream_name":"stdout","time":1.160889328,"data":"[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv\n"}
+,{"stream_name":"stdout","time":1.2001001470000001,"data":"[    0s] $ pip install -q -U 'diffusers\u003e=0.36' 'transformers\u003e=4.57,\u003c5' accelerate gguf 'huggingface_hub\u003e=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict\n"}
+,{"stream_name":"stdout","time":35.419779964,"data":"[   34s] $ pip uninstall -y -q torchao || true\n"}
+,{"stream_name":"stdout","time":36.751891332,"data":"[   35s] $ curl -sL -o /tmp/w/src_full.enc 'https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc'\n"}
+,{"stream_name":"stdout","time":37.165114124,"data":"[   36s] $ openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHAT_CLE -in /tmp/w/src_full.enc -out /tmp/w/src_full.mp4\n"}
+,{"stream_name":"stdout","time":37.198687216,"data":"[   36s] $ curl -sL -o /tmp/w/ref_img 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png'\n"}
+,{"stream_name":"stdout","time":37.654786206,"data":"[   36s] $ ffmpeg -v error -y -ss 0.0 -t 60.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4\n"}
+,{"stream_name":"stdout","time":43.073534825,"data":"[   41s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2\n"}
+,{"stream_name":"stderr","time":72.527083064,"data":"\rFetching 396 files:   0%|          | 0/396 [00:00\u003c?, ?it/s]\rFetching 396 files:   0%|          | 1/396 [00:01\u003c08:18,  1.26s/it]\rFetching 396 files:   6%|▌         | 22/396 [00:01\u003c00:18, 20.21it/s]\rFetching 396 files:   7%|▋         | 29/396 [00:01\u003c00:15, 23.81it/s]\rFetching 396 files:   9%|▉         | 35/396 [00:01\u003c00:15, 23.43it/s]\rFetching 396 files:  10%|█         | 40/396 [00:02\u003c00:13, 25.58it/s]\rFetching 396 files:  11%|█         | 44/396 [00:02\u003c00:14, 25.02it/s]\rFetching 396 files:  12%|█▏        | 48/396 [00:02\u003c00:14, 23.60it/s]\rFetching 396 files:  14%|█▍        | 56/396 [00:02\u003c00:13, 25.70it/s]\rFetching 396 files:  16%|█▌        | 64/396 [00:02\u003c00:11, 27.88it/s]\rFetching 396 files:  17%|█▋        | 68/396 [00:03\u003c00:13, 23.53it/s]\rFetching 396 files:  20%|█▉        | 78/396 [00:03\u003c00:09, 33.94it/s]\rFetching 396 files:  21%|██        | 83/396 [00:03\u003c00:14, 22.34it/s]\rFetching 396 files:  23%|██▎       | 91/396 [00:03\u003c00:10, 29.01it/s]\rFetching 396 files:  24%|██▍       | 97/396 [00:04\u003c00:09, 31.18it/s]\rFetching 396 files:  26%|██▌       | 102/396 [00:04\u003c00:10, 29.00it/s]\rFetching 396 files:  28%|██▊       | 109/396 [00:04\u003c00:08, 33.91it/s]\rFetching 396 files:  29%|██▉       | 114/396 [00:04\u003c00:08, 33.20it/s]\rFetching 396 files:  30%|██▉       | 118/396 [00:04\u003c00:09, 29.18it/s]\rFetching 396 files:  31%|███       | 122/396 [00:04\u003c00:08, 31.15it/s]\rFetching 396 files:  32%|███▏      | 126/396 [00:05\u003c00:08, 30.11it/s]\rFetching 396 files:  33%|███▎      | 131/396 [00:05\u003c00:08, 33.06it/s]\rFetching 396 files:  34%|███▍      | 135/396 [00:05\u003c00:08, 29.54it/s]\rFetching 396 files:  36%|███▌      | 141/396 [00:05\u003c00:08, 29.27it/s]\rFetching 396 files:  37%|███▋      | 145/396 [00:05\u003c00:09, 26.54it/s]\rFetching 396 files:  38%|███▊      | 151/396 [00:05\u003c00:07, 30.64it/s]\rFetching 396 files:  39%|███▉      | 156/396 [00:05\u003c00:07, 33.58it/s]\rFetching 396 files:  40%|████      | 160/396 [00:06\u003c00:07, 31.50it/s]\rFetching 396 files:  41%|████▏     | 164/396 [00:06\u003c00:11, 21.08it/s]\rFetching 396 files:  44%|████▎     | 173/396 [00:06\u003c00:07, 30.44it/s]\rFetching 396 files:  45%|████▍     | 177/396 [00:06\u003c00:06, 31.51it/s]\rFetching 396 files:  46%|████▌     | 181/396 [00:06\u003c00:07, 30.52it/s]\rFetching 396 files:  47%|████▋     | 185/396 [00:07\u003c00:07, 30.04it/s]\rFetching 396 files:  48%|████▊     | 189/396 [00:07\u003c00:06, 31.40it/s]\rFetching 396 files:  49%|████▉     | 194/396 [00:07\u003c00:06, 31.64it/s]\rFetching 396 files:  50%|█████     | 199/396 [00:07\u003c00:05, 33.83it/s]\rFetching 396 files:  51%|█████▏    | 203/396 [00:07\u003c00:06, 30.05it/s]\rFetching 396 files:  53%|█████▎    | 209/396 [00:07\u003c00:05, 35.77it/s]\rFetching 396 files:  54%|█████▍    | 213/396 [00:08\u003c00:09, 19.94it/s]\rFetching 396 files:  57%|█████▋    | 226/396 [00:08\u003c00:05, 32.45it/s]\rFetching 396 files:  58%|█████▊    | 231/396 [00:08\u003c00:05, 32.15it/s]\rFetching 396 files:  59%|█████▉    | 235/396 [00:08\u003c00:04, 32.24it/s]\rFetching 396 files:  60%|██████    | 239/396 [00:08\u003c00:05, 30.89it/s]\rFetching 396 files:  61%|██████▏   | 243/396 [00:08\u003c00:04, 31.24it/s]\rFetching 396 files:  63%|██████▎   | 248/396 [00:09\u003c00:04, 32.48it/s]\rFetching 396 files:  64%|██████▎   | 252/396 [00:09\u003c00:04, 29.96it/s]\rFetching 396 files:  65%|██████▍   | 257/396 [00:09\u003c00:04, 30.24it/s]\rFetching 396 files:  66%|██████▌   | 261/396 [00:09\u003c00:04, 31.31it/s]\rFetching 396 files:  67%|██████▋   | 265/396 [00:09\u003c00:04, 27.69it/s]\rFetching 396 files:  68%|██████▊   | 268/396 [00:10\u003c00:08, 15.56it/s]\rFetching 396 files:  69%|██████▉   | 274/396 [00:10\u003c00:07, 15.86it/s]\rFetching 396 files:  70%|███████   | 278/396 [00:10\u003c00:06, 18.81it/s]\rFetching 396 files:  71%|███████   | 281/396 [00:10\u003c00:06, 16.53it/s]\rFetching 396 files:  72%|███████▏  | 284/396 [00:11\u003c00:15,  7.44it/s]\rFetching 396 files:  73%|███████▎  | 290/396 [00:12\u003c00:12,  8.43it/s]\rFetching 396 files:  74%|███████▍  | 294/396 [00:12\u003c00:10,  9.77it/s]\rFetching 396 files:  75%|███████▍  | 296/396 [00:14\u003c00:20,  4.81it/s]\rFetching 396 files:  77%|███████▋  | 305/396 [00:14\u003c00:09,  9.41it/s]\rFetching 396 files:  78%|███████▊  | 309/396 [00:14\u003c00:09,  9.34it/s]\rFetching 396 files:  79%|███████▉  | 314/396 [00:16\u003c00:12,  6.50it/s]\rFetching 396 files:  81%|████████▏ | 322/396 [00:16\u003c00:09,  7.99it/s]\rFetching 396 files:  83%|████████▎ | 327/396 [00:17\u003c00:07,  9.60it/s]\rFetching 396 files:  84%|████████▎ | 331/396 [00:18\u003c00:09,  6.82it/s]\rFetching 396 files:  86%|████████▌ | 339/396 [00:18\u003c00:06,  8.59it/s]\rFetching 396 files:  86%|████████▋ | 342/396 [00:18\u003c00:05,  9.64it/s]\rFetching 396 files:  88%|████████▊ | 347/396 [00:20\u003c00:08,  6.02it/s]\rFetching 396 files:  90%|████████▉ | 356/396 [00:22\u003c00:08,  4.76it/s]\rFetching 396 files:  92%|█████████▏| 364/396 [00:23\u003c00:05,  6.01it/s]\rFetching 396 files:  94%|█████████▍| 372/396 [00:23\u003c00:03,  7.74it/s]\rFetching 396 files:  94%|█████████▍| 374/396 [00:24\u003c00:02,  8.13it/s]\rFetching 396 files:  95%|█████████▍| 376/396 [00:24\u003c00:02,  8.18it/s]\rFetching 396 files:  96%|█████████▌| 380/396 [00:24\u003c00:01, 10.29it/s]\rFetching 396 files:  96%|█████████▋| 382/396 [00:25\u003c00:02,  5.23it/s]\rFetching 396 files:  98%|█████████▊| 390/396 [00:26\u003c00:00,  6.25it/s]\rFetching 396 files:  99%|█████████▉| 393/396 [00:27\u003c00:00,  7.07it/s]\rFetching 396 files: 100%|█████████▉| 395/396 [00:27\u003c00:00,  7.64it/s]\rFetching 396 files: 100%|██████████| 396/396 [00:28\u003c00:00, 13.97it/s]\n"}
+,{"stream_name":"stdout","time":72.52992155,"data":"[   71s] process_checkpoint ok\n"}
+,{"stream_name":"stdout","time":72.529944044,"data":"[   71s] $ SAM2_BUILD_CUDA=0 pip install -q --no-build-isolation 'git+https://github.com/facebookresearch/sam2.git@0e78a118995e66bb27d78518c4bd9a3e95b4e266' hydra-core iopath\n"}
+,{"stream_name":"stderr","time":193.421493934,"data":"WARNING: All log messages before absl::InitializeLog() is called are written to STDERR\n"}
+,{"stream_name":"stderr","time":193.421551229,"data":"I0000 00:00:1795984068.413604       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.\n"}
+,{"stream_name":"stderr","time":198.313156954,"data":"Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.\n"}
+,{"stream_name":"stderr","time":198.314120573,"data":"Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.\n"}
+,{"stream_name":"stderr","time":198.931922656,"data":"/usr/local/lib/python3.13/dist-packages/sam2/modeling/sam/transformer.py:22: UserWarning: Flash Attention is disabled as it requires a GPU with Ampere (8.0) CUDA capability.\n"}
+,{"stream_name":"stderr","time":198.931956776,"data":"  OLD_GPU, USE_FLASH_ATTN, MATH_KERNEL_ON = get_sdpa_settings()\n"}
+,{"stream_name":"stderr","time":198.997289663,"data":"\u001b[0;93m2026-11-29 20:27:53.989425933 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0\u001b[m\n"}
+,{"stream_name":"stderr","time":202.525113137,"data":"\u001b[0;93m2026-11-29 20:27:57.517256785 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0\u001b[m\n"}
+,{"stream_name":"stderr","time":203.086532841,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":203.088633522,"data":"  File \"/kaggle/src/script.py\", line 100, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":203.088653591,"data":"    pp = ProcessPipeline(det_checkpoint_path=f\"{WORK}/ck/process_checkpoint/det/yolov10m.onnx\",\n"}
+,{"stream_name":"stderr","time":203.088660241,"data":"                         pose2d_checkpoint_path=f\"{WORK}/ck/process_checkpoint/pose2d/vitpose_h_wholebody.onnx\",\n"}
+,{"stream_name":"stderr","time":203.088665634,"data":"                         sam_checkpoint_path=(f\"{WORK}/ck/process_checkpoint/sam2/sam2_hiera_large.pt\" if REPLACE else None), flux_kontext_path=None)\n"}
+,{"stream_name":"stderr","time":203.088670998,"data":"  File \"/tmp/w/Wan2.2/wan/modules/animate/preprocess/process_pipepline.py\", line 34, in __init__\n"}
+,{"stream_name":"stderr","time":203.088676234,"data":"    self.predictor = build_sam2_video_predictor(model_cfg, sam_checkpoint_path)\n"}
+,{"stream_name":"stderr","time":203.088681274,"data":"                     ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":203.088700623,"data":"  File \"/tmp/w/Wan2.2/wan/modules/animate/preprocess/sam_utils.py\", line 148, in build_sam2_video_predictor\n"}
+,{"stream_name":"stderr","time":203.08870485,"data":"    cfg = compose(config_name=config_file, overrides=hydra_overrides)\n"}
+,{"stream_name":"stderr","time":203.088708483,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/compose.py\", line 38, in compose\n"}
+,{"stream_name":"stderr","time":203.088713474,"data":"    cfg = gh.hydra.compose_config(\n"}
+,{"stream_name":"stderr","time":203.088720711,"data":"        config_name=config_name,\n"}
+,{"stream_name":"stderr","time":203.088723194,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088725624,"data":"        with_log_configuration=False,\n"}
+,{"stream_name":"stderr","time":203.088727944,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088730154,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/hydra.py\", line 594, in compose_config\n"}
+,{"stream_name":"stderr","time":203.088732566,"data":"    cfg = self.config_loader.load_configuration(\n"}
+,{"stream_name":"stderr","time":203.088734811,"data":"        config_name=config_name,\n"}
+,{"stream_name":"stderr","time":203.088737096,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088739323,"data":"        validate_sweep_overrides=validate_sweep_overrides,\n"}
+,{"stream_name":"stderr","time":203.088741583,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088743738,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/config_loader_impl.py\", line 142, in load_configuration\n"}
+,{"stream_name":"stderr","time":203.088746199,"data":"    return self._load_configuration_impl(\n"}
+,{"stream_name":"stderr","time":203.088748406,"data":"           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":203.0887506,"data":"        config_name=config_name,\n"}
+,{"stream_name":"stderr","time":203.088752788,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":203.088755035,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088757866,"data":"        validate_sweep_overrides=validate_sweep_overrides,\n"}
+,{"stream_name":"stderr","time":203.088775873,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":203.088779903,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088783532,"data":"    ^\n"}
+,{"stream_name":"stderr","time":203.088787019,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/config_loader_impl.py\", line 253, in _load_configuration_impl\n"}
+,{"stream_name":"stderr","time":203.088791271,"data":"    defaults_list = create_defaults_list(\n"}
+,{"stream_name":"stderr","time":203.088795262,"data":"        repo=caching_repo,\n"}
+,{"stream_name":"stderr","time":203.088798595,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088801897,"data":"        skip_missing=run_mode == RunMode.MULTIRUN,\n"}
+,{"stream_name":"stderr","time":203.088805345,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088809804,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 745, in create_defaults_list\n"}
+,{"stream_name":"stderr","time":203.088813411,"data":"    defaults, tree = _create_defaults_list(\n"}
+,{"stream_name":"stderr","time":203.088817154,"data":"                     ~~~~~~~~~~~~~~~~~~~~~^\n"}
+,{"stream_name":"stderr","time":203.088822284,"data":"        repo,\n"}
+,{"stream_name":"stderr","time":203.088829686,"data":"        ^^^^^\n"}
+,{"stream_name":"stderr","time":203.088836294,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.08883876,"data":"        skip_missing=skip_missing,\n"}
+,{"stream_name":"stderr","time":203.088840939,"data":"        ^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":203.088843145,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088845332,"data":"    ^\n"}
+,{"stream_name":"stderr","time":203.088847429,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 715, in _create_defaults_list\n"}
+,{"stream_name":"stderr","time":203.088849764,"data":"    defaults_tree = _create_defaults_tree(\n"}
+,{"stream_name":"stderr","time":203.08885196,"data":"        repo=repo,\n"}
+,{"stream_name":"stderr","time":203.088854187,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088856385,"data":"        skip_missing=skip_missing,\n"}
+,{"stream_name":"stderr","time":203.088858591,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088861425,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 356, in _create_defaults_tree\n"}
+,{"stream_name":"stderr","time":203.088876565,"data":"    ret = _create_defaults_tree_impl(\n"}
+,{"stream_name":"stderr","time":203.088880559,"data":"        repo=repo,\n"}
+,{"stream_name":"stderr","time":203.088884239,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088888206,"data":"        overrides=overrides,\n"}
+,{"stream_name":"stderr","time":203.088892105,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088895404,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 457, in _create_defaults_tree_impl\n"}
+,{"stream_name":"stderr","time":203.088899073,"data":"    return _expand_virtual_root(repo, root, overrides, skip_missing)\n"}
+,{"stream_name":"stderr","time":203.088902468,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 280, in _expand_virtual_root\n"}
+,{"stream_name":"stderr","time":203.088905949,"data":"    subtree = _create_defaults_tree_impl(\n"}
+,{"stream_name":"stderr","time":203.088909182,"data":"        repo=repo,\n"}
+,{"stream_name":"stderr","time":203.088912317,"data":"    ...\u003c4 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.08891561,"data":"        overrides=overrides,\n"}
+,{"stream_name":"stderr","time":203.088918787,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088921985,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 464, in _create_defaults_tree_impl\n"}
+,{"stream_name":"stderr","time":203.088925494,"data":"    config_not_found_error(repo=repo, tree=root)\n"}
+,{"stream_name":"stderr","time":203.088928678,"data":"    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":203.088931953,"data":"  File \"/usr/local/lib/python3.13/dist-packages/hydra/_internal/defaults_list.py\", line 799, in config_not_found_error\n"}
+,{"stream_name":"stderr","time":203.088935456,"data":"    raise MissingConfigException(\n"}
+,{"stream_name":"stderr","time":203.088940284,"data":"    ...\u003c3 lines\u003e...\n"}
+,{"stream_name":"stderr","time":203.088947224,"data":"    )\n"}
+,{"stream_name":"stderr","time":203.088949387,"data":"hydra.errors.MissingConfigException: Cannot find primary config 'sam2_hiera_l.yaml'. Check that it's in your config search path.\n"}
+,{"stream_name":"stderr","time":203.088951815,"data":"\n"}
+,{"stream_name":"stderr","time":203.088953939,"data":"Config search path:\n"}
+,{"stream_name":"stderr","time":203.088956109,"data":"\tprovider=hydra, path=pkg://hydra.conf\n"}
+,{"stream_name":"stderr","time":203.088974674,"data":"\tprovider=main, path=pkg://sam2_configs\n"}
+,{"stream_name":"stderr","time":203.088979127,"data":"\tprovider=schema, path=structured://\n"}
+,{"stream_name":"stderr","time":208.921541472,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":208.921571508,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":209.119544063,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":209.119570486,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":209.888541423,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":210.40298612,"data":"[NbConvertApp] Writing 324098 bytes to __results__.html\n"}
+]
