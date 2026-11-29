@@ -44,6 +44,10 @@ Modèle : `episodes/argent/argent-001.json`. Champs : `"style": "nuit"`, **`"the
    ticket de caisse, relevé, étiquette de prix (`tel` : `notif`, `sms` comme liste). Jamais un décor vide.
    Depuis le 28/11 : 1er plan avec `"cadre": "zoom"` (gros plan sur la notification, lisible sur mobile ; le 27/11,
    70 % des gens partaient avant 2 s avec la notification en petit). Le dernier plan reprend le même `tel` + `zoom` (boucle).
+   Depuis le 29/11 (le zoom n'a pas aidé : 18-27 % encore là à 2 s ; Fio trouve que le style ne colle plus aux vidéos
+   d'avant) : décors de NUIT animés comme l'horreur (`"ambiance": "nuit"` ou `"bleu"`, plus de `jour`), pluie/neige,
+   6-7 décors par vidéo, perso en action dès la 1re image (`sonne`, `marche`, `peur` + `"cadre": "gros"`), la
+   notification en 2e plan. Voix d'homme Chatterbox inchangée. Si Fio choisit autre chose sur sa carte, suivre Fio.
 2. 1re phrase lue ≤ 10 mots, commence à 0 s, tutoiement.
 3. 3 à 5 cartes `regle` (= « ASTUCE N° ») avec ≤ 6 mots chacune ; entre elles, 1 à 2 plans qui montrent l'astuce
    (exemple chiffré, écran de téléphone, décor). Un plan = 2 à 4 s : à 1 minute, il faut ≈ 18-25 plans pour garder
