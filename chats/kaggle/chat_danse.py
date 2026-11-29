@@ -29,6 +29,8 @@ P = {
     "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion",
     "steps": 20, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf",
     "aire": [480, 832], "fps": 30, "seed": 42,
+    # LoRA "lightx2v" : meme resultat en ~6 etapes au lieu de 20 (3x plus rapide)
+    "lora": "", "lora_poids": 1.0,
 }
 try:
     here = os.path.dirname(os.path.abspath(__file__))
@@ -108,6 +110,15 @@ tr = WanAnimateTransformer3DModel.from_single_file(gg, quantization_config=GGUFQ
                                                    config=REPO, subfolder="transformer", torch_dtype=dt)
 pipe = WanAnimatePipeline.from_pretrained(REPO, transformer=tr, text_encoder=None, torch_dtype=dt)
 pipe.vae.to(torch.float32)
+if P.get("lora"):
+    try:
+        lp = hf_hub_download("Kijai/WanVideo_comfy", P["lora"])
+        pipe.load_lora_weights(lp, adapter_name="rapide")
+        pipe.set_adapters(["rapide"], [P["lora_poids"]])
+        log("LoRA rapide chargee", P["lora"])
+    except Exception as e:
+        log("LoRA impossible, on garde 12 etapes sans LoRA :", repr(e)[:500])
+        P["steps"] = max(P["steps"], 12)
 # Le modele (10,6 Go) + les calculs ne tiennent pas dans les 15 Go du T4 :
 # les poids restent en memoire normale et passent sur le GPU bloc par bloc.
 tr.enable_group_offload(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"),
