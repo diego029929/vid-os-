@@ -6,7 +6,7 @@ on:
     paths: ["chats/kaggle/lancer.json"]
 permissions:
   contents: write
-concurrency: { group: chats-kaggle, cancel-in-progress: false }
+concurrency: { group: "chats-kaggle-${{ github.sha }}", cancel-in-progress: false }
 jobs:
   kaggle:
     runs-on: ubuntu-latest
