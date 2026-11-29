@@ -85,7 +85,11 @@ log("process_checkpoint ok")
 REPLACE = P["mode"] == "replace"
 if REPLACE:
     # sam2 detoure le danseur pour ne remplacer que lui
-    sh("SAM2_BUILD_CUDA=0 pip install -q --no-build-isolation 'git+https://github.com/facebookresearch/sam2.git@0e78a118995e66bb27d78518c4bd9a3e95b4e266' hydra-core iopath")
+    # installation "editable" comme le demande Wan : sinon les fichiers de config .yaml de sam2 manquent
+    sh(f"git clone -q https://github.com/facebookresearch/sam2.git {WORK}/sam2 && cd {WORK}/sam2 && git checkout -q 0e78a118995e66bb27d78518c4bd9a3e95b4e266 "
+       f"&& SAM2_BUILD_CUDA=0 pip install -q --no-build-isolation -e . && pip install -q hydra-core iopath")
+    sys.path.insert(0, f"{WORK}/sam2")
+    import importlib; importlib.invalidate_caches()
 else:
     # sam2 n'est utile qu'en mode "remplacement" : on le remplace par un faux module.
     for name in ["sam2", "sam2.modeling", "sam2.modeling.sam", "sam2.modeling.sam.transformer"]:
