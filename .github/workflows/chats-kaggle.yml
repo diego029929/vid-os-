@@ -32,7 +32,9 @@ jobs:
         run: |
           NOM=$(python -c "import json;print(json.load(open('chats/kaggle/lancer.json'))['nom'])")
           DEST=/tmp/res/$NOM-$(date -u +%Y%m%d-%H%M)
-          mkdir -p $DEST && cp -r sortie/. $DEST/ 2>/dev/null || true
+          mkdir -p $DEST
+          # seulement les fichiers surs : resultats chiffres, journaux, photo du chat (jamais de video en clair)
+          for f in sortie/*; do case "$f" in *.enc|*.txt|*.log|*chat_photo.png) cp "$f" $DEST/ ;; esac; done
           echo "run ${{ github.run_id }}" > $DEST/run.txt
           find $DEST -size +95M -delete
           git config user.name "chat-bot"; git config user.email "actions@users.noreply.github.com"

@@ -1,5 +1,5 @@
 {
-  "nom": "chat-danse-04b",
+  "nom": "chat-danse-04c",
   "params": {
     "video": "https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-04.mp4.enc",
     "debut_s": 0.0,
@@ -7,10 +7,26 @@
     "mode": "replace",
     "garder_son": true,
     "steps": 6,
-    "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
+    "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
+    "logos": [
+      [
+        0,
+        5.4,
+        0.0139,
+        0.457,
+        0.2569,
+        0.0752
+      ],
+      [
+        5.0,
+        15.3,
+        0.7361,
+        0.6943,
+        0.2517,
+        0.0762
+      ]
+    ]
   },
   "slug": "chat-danse-d",
-  "supprimer": [
-    "diediefer/chat-danse-c"
-  ]
+  "supprimer": []
 }

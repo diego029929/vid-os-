@@ -5,6 +5,13 @@ import os, sys, json, subprocess, time, glob, shutil, types
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
 T0 = time.time()
+import atexit
+def _nettoyer():
+    # les videos intermediaires montrent les danseurs : elles ne doivent jamais sortir de Kaggle
+    for f in ["chat.mp4", "src_pose.mp4", "src_face.mp4", "src_mask.mp4"]:
+        try: os.remove(f"/kaggle/working/{f}")
+        except OSError: pass
+atexit.register(_nettoyer)
 OUT = "/kaggle/working"
 WORK = "/tmp/w"
 os.makedirs(WORK, exist_ok=True)
@@ -119,8 +126,6 @@ if REPLACE and P.get("logos"):
     log("zones du pseudo ajoutees au masque", len(P["logos"]))
 del pp
 import gc, torch; gc.collect(); torch.cuda.empty_cache()
-for f in ["src_pose.mp4", "src_face.mp4", "src_mask.mp4"]:
-    if os.path.exists(f"{pre}/{f}"): shutil.copy(f"{pre}/{f}", f"{OUT}/{f}")
 
 # ---------- 4. generation ----------
 from diffusers import WanAnimatePipeline, WanAnimateTransformer3DModel, GGUFQuantizationConfig
@@ -179,9 +184,23 @@ log("frames", len(pose), "taille", w, h, "memoire GPU", torch.cuda.memory_alloca
 seg = 77
 def cb(p, i, t, kw):
     log(f"etape {i+1}"); return kw
-out = pipe(image=ref, pose_video=pose, face_video=face, prompt_embeds=pe, height=h, width=w,
-           segment_frame_length=seg, num_inference_steps=P["steps"], mode=P["mode"], **extra, guidance_scale=1.0,
-           generator=torch.Generator("cpu").manual_seed(P["seed"]), callback_on_step_end=cb, output_type="np").frames[0]
+# Au-dela d'environ 300 images, la memoire du T4 deborde (tout le decor + le resultat restent sur le GPU) :
+# on decoupe la video en morceaux egaux d'au plus 280 images et on les recolle.
+import numpy as np
+n = len(pose)
+nb = max(1, -(-n // 280))
+taille = -(-n // nb)
+morceaux = []
+for k in range(nb):
+    a, b = k * taille, min(n, (k + 1) * taille)
+    log(f"morceau {k+1}/{nb} : images {a} a {b}")
+    ex = {key: v[a:b] for key, v in extra.items()}
+    o = pipe(image=ref, pose_video=pose[a:b], face_video=face[a:b], prompt_embeds=pe, height=h, width=w,
+             segment_frame_length=seg, num_inference_steps=P["steps"], mode=P["mode"], **ex, guidance_scale=1.0,
+             generator=torch.Generator("cpu").manual_seed(P["seed"]), callback_on_step_end=cb, output_type="np").frames[0]
+    morceaux.append(np.asarray(o)[: b - a])
+    del o; gc.collect(); torch.cuda.empty_cache()
+out = np.concatenate(morceaux, axis=0)
 export_to_video(out, f"{WORK}/chat_brut.mp4", fps=P["fps"])
 if P.get("garder_son"):
     sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -ss {P['debut_s']} -t {P['duree_s']} -i {WORK}/src_full.mp4 "
