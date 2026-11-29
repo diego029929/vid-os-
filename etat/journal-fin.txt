@@ -1,0 +1,98 @@
+[    0s] params {"video": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4", "image": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png", "debut_s": 0.0, "duree_s": 4.0, "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion", "steps": 20, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf", "aire": [480, 832], "fps": 30, "seed": 42}
+[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv
+[    0s] $ pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict
+[   48s] $ curl -sL -o /tmp/w/src_full.mp4 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4'
+[   48s] $ curl -sL -o /tmp/w/ref_img 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png'
+[   49s] $ ffmpeg -v error -y -ss 0.0 -t 4.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4
+[   52s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2
+Fetching 395 files:   0%|          | 0/395 [00:00<?, ?it/s]Fetching 395 files:   0%|          | 1/395 [00:01<08:06,  1.23s/it]Fetching 395 files:   6%|▌         | 23/395 [00:01<00:17, 21.65it/s]Fetching 395 files:   8%|▊         | 31/395 [00:01<00:15, 23.37it/s]Fetching 395 files:   9%|▉         | 37/395 [00:01<00:13, 27.34it/s]Fetching 395 files:  11%|█         | 43/395 [00:02<00:13, 25.34it/s]Fetching 395 files:  12%|█▏        | 48/395 [00:02<00:15, 21.92it/s]Fetching 395 files:  14%|█▍        | 56/395 [00:02<00:11, 28.96it/s]Fetching 395 files:  15%|█▌        | 61/395 [00:02<00:11, 30.08it/s]Fetching 395 files:  17%|█▋        | 67/395 [00:02<00:10, 30.94it/s]Fetching 395 files:  18%|█▊        | 72/395 [00:02<00:09, 34.28it/s]Fetching 395 files:  19%|█▉        | 77/395 [00:03<00:10, 29.33it/s]Fetching 395 files:  21%|██        | 83/395 [00:03<00:09, 31.29it/s]Fetching 395 files:  23%|██▎       | 89/395 [00:03<00:08, 35.40it/s]Fetching 395 files:  24%|██▍       | 94/395 [00:03<00:09, 30.67it/s]Fetching 395 files:  25%|██▌       | 99/395 [00:03<00:09, 32.00it/s]Fetching 395 files:  26%|██▌       | 103/395 [00:04<00:10, 27.97it/s]Fetching 395 files:  27%|██▋       | 108/395 [00:04<00:09, 31.75it/s]Fetching 395 files:  28%|██▊       | 112/395 [00:04<00:08, 32.38it/s]Fetching 395 files:  30%|██▉       | 117/395 [00:04<00:07, 36.18it/s]Fetching 395 files:  31%|███       | 121/395 [00:04<00:08, 31.72it/s]Fetching 395 files:  32%|███▏      | 127/395 [00:04<00:07, 33.54it/s]Fetching 395 files:  33%|███▎      | 131/395 [00:04<00:07, 33.20it/s]Fetching 395 files:  34%|███▍      | 135/395 [00:04<00:07, 33.52it/s]Fetching 395 files:  35%|███▌      | 139/395 [00:05<00:07, 32.78it/s]Fetching 395 files:  36%|███▌      | 143/395 [00:05<00:07, 32.79it/s]Fetching 395 files:  37%|███▋      | 147/395 [00:05<00:07, 31.92it/s]Fetching 395 files:  38%|███▊      | 151/395 [00:05<00:08, 30.35it/s]Fetching 395 files:  40%|████      | 158/395 [00:05<00:06, 35.86it/s]Fetching 395 files:  41%|████      | 162/395 [00:05<00:06, 35.97it/s]Fetching 395 files:  42%|████▏     | 166/395 [00:05<00:06, 33.01it/s]Fetching 395 files:  44%|████▎     | 172/395 [00:06<00:05, 38.36it/s]Fetching 395 files:  45%|████▍     | 176/395 [00:06<00:06, 32.62it/s]Fetching 395 files:  46%|████▌     | 182/395 [00:06<00:06, 34.26it/s]Fetching 395 files:  47%|████▋     | 186/395 [00:06<00:05, 35.20it/s]Fetching 395 files:  48%|████▊     | 190/395 [00:06<00:06, 31.58it/s]Fetching 395 files:  49%|████▉     | 194/395 [00:06<00:06, 31.00it/s]Fetching 395 files:  50%|█████     | 198/395 [00:06<00:06, 31.68it/s]Fetching 395 files:  51%|█████     | 202/395 [00:06<00:05, 33.04it/s]Fetching 395 files:  52%|█████▏    | 206/395 [00:07<00:06, 29.14it/s]Fetching 395 files:  54%|█████▍    | 214/395 [00:07<00:05, 30.36it/s]Fetching 395 files:  56%|█████▌    | 220/395 [00:07<00:06, 25.29it/s]Fetching 395 files:  58%|█████▊    | 229/395 [00:07<00:04, 35.59it/s]Fetching 395 files:  59%|█████▉    | 234/395 [00:07<00:04, 36.86it/s]Fetching 395 files:  61%|██████    | 239/395 [00:08<00:04, 32.08it/s]Fetching 395 files:  62%|██████▏   | 245/395 [00:08<00:04, 35.08it/s]Fetching 395 files:  63%|██████▎   | 249/395 [00:08<00:04, 30.97it/s]Fetching 395 files:  65%|██████▍   | 255/395 [00:08<00:04, 34.47it/s]Fetching 395 files:  66%|██████▌   | 259/395 [00:08<00:03, 34.62it/s]Fetching 395 files:  67%|██████▋   | 263/395 [00:09<00:05, 22.24it/s]Fetching 395 files:  68%|██████▊   | 268/395 [00:09<00:06, 18.93it/s]Fetching 395 files:  70%|██████▉   | 275/395 [00:09<00:06, 19.98it/s]Fetching 395 files:  70%|███████   | 278/395 [00:10<00:10, 11.36it/s]Fetching 395 files:  73%|███████▎  | 287/395 [00:11<00:08, 13.38it/s]Fetching 395 files:  74%|███████▍  | 294/395 [00:11<00:05, 18.18it/s]Fetching 395 files:  75%|███████▌  | 298/395 [00:12<00:11,  8.56it/s]Fetching 395 files:  77%|███████▋  | 306/395 [00:13<00:08, 10.20it/s]Fetching 395 files:  79%|███████▊  | 311/395 [00:13<00:07, 11.96it/s]Fetching 395 files:  79%|███████▉  | 314/395 [00:15<00:14,  5.44it/s]Fetching 395 files:  83%|████████▎ | 326/395 [00:15<00:08,  8.61it/s]Fetching 395 files:  85%|████████▍ | 334/395 [00:16<00:06, 10.09it/s]Fetching 395 files:  87%|████████▋ | 342/395 [00:16<00:04, 12.26it/s]Fetching 395 files:  87%|████████▋ | 344/395 [00:16<00:04, 11.67it/s]Fetching 395 files:  88%|████████▊ | 346/395 [00:18<00:09,  5.25it/s]Fetching 395 files:  91%|█████████ | 359/395 [00:19<00:03,  9.02it/s]Fetching 395 files:  93%|█████████▎| 367/395 [00:19<00:02, 11.00it/s]Fetching 395 files:  94%|█████████▎| 370/395 [00:22<00:05,  4.34it/s]Fetching 395 files:  96%|█████████▌| 380/395 [00:23<00:02,  6.05it/s]Fetching 395 files:  98%|█████████▊| 387/395 [00:24<00:01,  6.97it/s]Fetching 395 files: 100%|██████████| 395/395 [00:24<00:00,  9.31it/s]Fetching 395 files: 100%|██████████| 395/395 [00:24<00:00, 16.19it/s]
+[   77s] process_checkpoint ok
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795910095.085802       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.
+Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.
+[0;93m2026-11-28 23:55:01.681808448 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+[0;93m2026-11-28 23:55:04.646944745 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
+2026-11-28 23:55:05.214 +00:00 | INFO     | process_pipepline:__call__:127 - Processing reference image: /tmp/w/ref.png
+2026-11-28 23:55:06.677 +00:00 | INFO     | process_pipepline:__call__:138 - Processing template video: /tmp/w/src.mp4
+frame_num: 120
+video_fps: 30.0
+fps: 30
+target_num: 120
+2026-11-28 23:55:07.028 +00:00 | INFO     | process_pipepline:__call__:163 - Processing pose meta
+MoviePy - Building video /tmp/w/pre/src_face.mp4.
+MoviePy - Writing video /tmp/w/pre/src_face.mp4
+
+MoviePy - Done !
+MoviePy - video ready /tmp/w/pre/src_face.mp4
+MoviePy - Building video /tmp/w/pre/src_pose.mp4.
+MoviePy - Writing video /tmp/w/pre/src_pose.mp4
+
+MoviePy - Done !
+MoviePy - video ready /tmp/w/pre/src_pose.mp4
+[  147s] pretraitement ok ['src_pose.mp4', 'src_ref.png', 'src_face.mp4']
+[  193s] gguf telecharge
+frame_index:   0%|          | 0/120 [00:00<?, ?it/s, now=None]frame_index:  52%|█████▎    | 63/120 [00:00<00:00, 388.20it/s, now=None]frame_index:  85%|████████▌ | 102/120 [00:00<00:00, 181.28it/s, now=None]                                                                         frame_index:   0%|          | 0/120 [00:00<?, ?it/s, now=None]frame_index:  47%|████▋     | 56/120 [00:00<00:00, 554.01it/s, now=None]frame_index:  93%|█████████▎| 112/120 [00:00<00:00, 215.85it/s, now=None]                                                                         `torch_dtype` is deprecated! Use `dtype` instead!
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|███▎      | 1/3 [00:42<01:25, 42.92s/it]Fetching 3 files: 100%|██████████| 3/3 [00:42<00:00, 14.32s/it]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 43.38it/s]
+[  364s] texte encode
+Quantized parameter condition_embedder.time_embedder.linear_1.weight is required to remain in FP32, dequantizing now.
+Quantized parameter condition_embedder.time_embedder.linear_2.weight is required to remain in FP32, dequantizing now.
+Some weights of the model checkpoint were not used when initializing WanAnimateTransformer3DModel: 
+ ['motion_encoder.enc.net_app.convs.1.conv2.0.kernel, motion_encoder.enc.net_app.convs.1.skip.0.kernel, motion_encoder.enc.net_app.convs.2.conv2.0.kernel, motion_encoder.enc.net_app.convs.2.skip.0.kernel, motion_encoder.enc.net_app.convs.3.conv2.0.kernel, motion_encoder.enc.net_app.convs.3.skip.0.kernel, motion_encoder.enc.net_app.convs.4.conv2.0.kernel, motion_encoder.enc.net_app.convs.4.skip.0.kernel, motion_encoder.enc.net_app.convs.5.conv2.0.kernel, motion_encoder.enc.net_app.convs.5.skip.0.kernel, motion_encoder.enc.net_app.convs.6.conv2.0.kernel, motion_encoder.enc.net_app.convs.6.skip.0.kernel, motion_encoder.enc.net_app.convs.7.conv2.0.kernel, motion_encoder.enc.net_app.convs.7.skip.0.kernel']
+Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:   6%|▋         | 1/16 [00:00<00:02,  5.43it/s]Fetching 16 files:  12%|█▎        | 2/16 [00:05<00:43,  3.11s/it]Fetching 16 files: 100%|██████████| 16/16 [00:05<00:00,  2.99it/s]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:06<00:32,  6.58s/it]Loading pipeline components...:  33%|███▎      | 2/6 [00:08<00:15,  3.91s/it]Loading pipeline components...:  83%|████████▎ | 5/6 [00:09<00:01,  1.26s/it]Loading pipeline components...: 100%|██████████| 6/6 [00:09<00:00,  1.54s/it]
+There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
+Using streams is only supported for num_blocks_per_group=1. Got config.num_blocks_per_group=2. Setting it to 1.
+[  432s] pipeline charge
+[  433s] frames 120 taille 480 800 memoire GPU 1687 Mo
+[ 1104s] etape 1
+[ 1331s] etape 2
+[ 1559s] etape 3
+[ 1783s] etape 4
+[ 2009s] etape 5
+[ 2235s] etape 6
+[ 2455s] etape 7
+[ 2686s] etape 8
+[ 2912s] etape 9
+[ 3135s] etape 10
+[ 3358s] etape 11
+[ 3581s] etape 12
+[ 3810s] etape 13
+[ 4038s] etape 14
+[ 4268s] etape 15
+[ 4491s] etape 16
+[ 4709s] etape 17
+[ 4938s] etape 18
+[ 5161s] etape 19
+[ 5392s] etape 20
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [03:43<1:10:52, 223.79s/it] 10%|█         | 2/20 [07:30<1:07:36, 225.38s/it] 15%|█▌        | 3/20 [11:18<1:04:14, 226.72s/it] 20%|██        | 4/20 [15:02<1:00:10, 225.66s/it] 25%|██▌       | 5/20 [18:48<56:28, 225.91s/it]   30%|███       | 6/20 [22:34<52:40, 225.78s/it] 35%|███▌      | 7/20 [26:14<48:31, 223.97s/it] 40%|████      | 8/20 [30:05<45:13, 226.09s/it] 45%|████▌     | 9/20 [33:51<41:27, 226.17s/it] 50%|█████     | 10/20 [37:34<37:31, 225.11s/it] 55%|█████▌    | 11/20 [41:17<33:40, 224.47s/it] 60%|██████    | 12/20 [45:00<29:52, 224.12s/it] 65%|██████▌   | 13/20 [48:49<26:18, 225.52s/it] 70%|███████   | 14/20 [52:37<22:37, 226.25s/it] 75%|███████▌  | 15/20 [56:27<18:56, 227.29s/it] 80%|████████  | 16/20 [1:00:10<15:03, 226.00s/it] 85%|████████▌ | 17/20 [1:03:48<11:11, 223.73s/it] 90%|█████████ | 18/20 [1:07:37<07:30, 225.33s/it] 95%|█████████▌| 19/20 [1:11:20<03:44, 224.62s/it]100%|██████████| 20/20 [1:15:11<00:00, 226.48s/it]100%|██████████| 20/20 [1:15:11<00:00, 225.57s/it]
+[ 6299s] etape 1
+[ 6523s] etape 2
+[ 6737s] etape 3
+[ 6955s] etape 4
+[ 7176s] etape 5
+[ 7400s] etape 6
+[ 7618s] etape 7
+[ 7834s] etape 8
+[ 8055s] etape 9
+[ 8274s] etape 10
+[ 8495s] etape 11
+[ 8715s] etape 12
+[ 8931s] etape 13
+[ 9145s] etape 14
+[ 9374s] etape 15
+[ 9600s] etape 16
+[ 9825s] etape 17
+[10033s] etape 18
+[10243s] etape 19
+[10461s] etape 20
+  0%|          | 0/20 [00:00<?, ?it/s]  5%|▌         | 1/20 [03:47<1:12:00, 227.42s/it] 10%|█         | 2/20 [07:31<1:07:33, 225.22s/it] 15%|█▌        | 3/20 [11:04<1:02:20, 220.02s/it] 20%|██        | 4/20 [14:42<58:25, 219.09s/it]   25%|██▌       | 5/20 [18:24<55:01, 220.08s/it] 30%|███       | 6/20 [22:08<51:39, 221.38s/it] 35%|███▌      | 7/20 [25:46<47:42, 220.22s/it] 40%|████      | 8/20 [29:22<43:46, 218.85s/it] 45%|████▌     | 9/20 [33:03<40:14, 219.54s/it] 50%|█████     | 10/20 [36:42<36:33, 219.33s/it] 55%|█████▌    | 11/20 [40:22<32:58, 219.78s/it] 60%|██████    | 12/20 [44:02<29:18, 219.85s/it] 65%|██████▌   | 13/20 [47:39<25:31, 218.81s/it] 70%|███████   | 14/20 [51:12<21:42, 217.16s/it] 75%|███████▌  | 15/20 [55:01<18:23, 220.74s/it] 80%|████████  | 16/20 [58:47<14:49, 222.43s/it] 85%|████████▌ | 17/20 [1:02:33<11:09, 223.33s/it] 90%|█████████ | 18/20 [1:06:01<07:17, 218.74s/it] 95%|█████████▌| 19/20 [1:09:31<03:36, 216.10s/it]100%|██████████| 20/20 [1:13:09<00:00, 216.55s/it]100%|██████████| 20/20 [1:13:09<00:00, 219.45s/it]
+[10699s] $ ffmpeg -v error -y -i /tmp/w/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 /kaggle/working/chat.mp4
+[10702s] FINI 178.4 min
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 310539 bytes to __results__.html
