@@ -1,0 +1,26 @@
+name: Chat qui danse (test telechargement danse)
+on:
+  push:
+    branches: [chats]
+    paths: ["chats/test-ytdlp.txt"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp
+      - run: |
+          mkdir -p /tmp/t
+          while read -r q; do
+            echo "=== $q" | tee -a /tmp/t/res.txt
+            timeout 120 yt-dlp --no-playlist -f "bv*[height<=1080]+ba/b" --merge-output-format mp4 --max-filesize 80M \
+              --print "%(id)s | %(title)s | %(duration)s s | %(width)sx%(height)s" -o "/tmp/t/%(id)s.%(ext)s" --no-simulate "$q" >> /tmp/t/res.txt 2>&1 || echo "ECHEC" >> /tmp/t/res.txt
+          done < chats/test-ytdlp.txt
+          ls -la /tmp/t >> /tmp/t/res.txt; cat /tmp/t/res.txt
+      - run: |
+          git config user.name "chat-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin chats-sorties && git checkout chats-sorties
+          mkdir -p etat && cp /tmp/t/res.txt etat/ytdlp.txt && git add etat && git commit -qm "test yt-dlp" && git push -q origin HEAD:chats-sorties
