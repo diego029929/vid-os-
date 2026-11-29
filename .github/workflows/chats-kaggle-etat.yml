@@ -1,0 +1,29 @@
+name: Chat qui danse (etat Kaggle)
+on:
+  workflow_dispatch:
+  push:
+    branches: [chats]
+    paths: ["chats/kaggle/etat.txt"]
+permissions:
+  contents: write
+jobs:
+  etat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q kaggle six
+      - name: Lire le journal du programme en cours
+        env:
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+        run: |
+          mkdir -p /tmp/e
+          kaggle kernels status diediefer/chat-danse > /tmp/e/statut.txt 2>&1 || true
+          timeout 60 kaggle kernels logs -f diediefer/chat-danse > /tmp/e/journal-direct.txt 2>&1 || true
+          tail -c 20000 /tmp/e/journal-direct.txt > /tmp/e/journal-fin.txt; rm /tmp/e/journal-direct.txt
+          cat /tmp/e/statut.txt; tail -40 /tmp/e/journal-fin.txt
+      - name: Ranger
+        run: |
+          git config user.name "chat-bot"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin chats-sorties && git checkout chats-sorties
+          mkdir -p etat && cp /tmp/e/* etat/ && git add etat && git commit -qm "Etat Kaggle" && git push -q origin HEAD:chats-sorties
