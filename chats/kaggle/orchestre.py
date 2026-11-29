@@ -39,7 +39,12 @@ json.dump({"id": ref, "title": slug, "code_file": "chat_danse.py", "language": "
            "is_private": True, "enable_gpu": True, "enable_internet": True, 
            "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open(f"{d}/kernel-metadata.json", "w"))
 
-r = api.kernels_push(d, timeout=str(6 * 3600))
+if L.get("recuperer"):
+    # le programme tourne deja sur Kaggle : on attend seulement la fin et on recupere le resultat
+    class R: error = None; url = "(recuperation seulement)"
+    r = R()
+else:
+    r = api.kernels_push(d, timeout=str(6 * 3600))
 log("push:", getattr(r, "url", r), getattr(r, "error", ""))
 if getattr(r, "error", None):
     sys.exit(1)
