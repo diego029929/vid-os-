@@ -31,6 +31,11 @@ P = {
     "aire": [480, 832], "fps": 30, "seed": 42,
     # LoRA "lightx2v" : meme resultat en ~6 etapes au lieu de 20 (3x plus rapide)
     "lora": "", "lora_poids": 1.0,
+    # "animate" = le chat dans le decor de sa photo ; "replace" = le chat remplace le danseur dans le decor d'origine
+    "mode": "animate",
+    "garder_son": False,           # True = garder la musique de la video d'origine
+    "image_prompt": "",            # si rempli : photo du chat generee gratuitement (pollinations) au lieu de "image"
+
 }
 try:
     here = os.path.dirname(os.path.abspath(__file__))
@@ -53,33 +58,46 @@ from huggingface_hub import hf_hub_download, snapshot_download
 
 # ---------- 2. telechargements ----------
 sh(f"curl -sL -o {WORK}/src_full.mp4 '{P['video']}'")
-sh(f"curl -sL -o {WORK}/ref_img '{P['image']}'")
+if P.get("image_prompt"):
+    import urllib.parse
+    q = urllib.parse.quote(P["image_prompt"])
+    sh(f"curl -sL -m 300 -o {WORK}/ref_img 'https://image.pollinations.ai/prompt/{q}?width=576&height=1088&nologo=true&seed={P['seed']}'")
+else:
+    sh(f"curl -sL -o {WORK}/ref_img '{P['image']}'")
 sh(f"ffmpeg -v error -y -ss {P['debut_s']} -t {P['duree_s']} -i {WORK}/src_full.mp4 -an -r {P['fps']} {WORK}/src.mp4")
 from PIL import Image
-Image.open(f"{WORK}/ref_img").convert("RGB").save(f"{WORK}/ref.png")
+im = Image.open(f"{WORK}/ref_img").convert("RGB")
+if P.get("image_prompt"):
+    im = im.crop((0, 0, im.width, im.height - 64))  # retire le logo en bas
+im.save(f"{WORK}/ref.png"); im.save(f"{OUT}/chat_photo.png")
 
 sh(f"git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 {WORK}/Wan2.2")
-ck = snapshot_download("Wan-AI/Wan2.2-Animate-14B", allow_patterns=["process_checkpoint/det/*", "process_checkpoint/pose2d/*"], local_dir=f"{WORK}/ck")
+ck = snapshot_download("Wan-AI/Wan2.2-Animate-14B", allow_patterns=["process_checkpoint/det/*", "process_checkpoint/pose2d/*"] + (["process_checkpoint/sam2/sam2_hiera_large.pt"] if P["mode"] == "replace" else []), local_dir=f"{WORK}/ck")
 log("process_checkpoint ok")
 
 # ---------- 3. pre-traitement (pose + visage) ----------
-# sam2 n'est utile qu'en mode "remplacement" : on le remplace par un faux module.
-for name in ["sam2", "sam2.modeling", "sam2.modeling.sam", "sam2.modeling.sam.transformer"]:
-    sys.modules[name] = types.ModuleType(name)
-fake = types.ModuleType("sam_utils"); fake.build_sam2_video_predictor = lambda *a, **k: None
-sys.modules["sam_utils"] = fake
+REPLACE = P["mode"] == "replace"
+if REPLACE:
+    # sam2 detoure le danseur pour ne remplacer que lui
+    sh("SAM2_BUILD_CUDA=0 pip install -q --no-build-isolation 'git+https://github.com/facebookresearch/sam2.git@0e78a118995e66bb27d78518c4bd9a3e95b4e266' hydra-core iopath")
+else:
+    # sam2 n'est utile qu'en mode "remplacement" : on le remplace par un faux module.
+    for name in ["sam2", "sam2.modeling", "sam2.modeling.sam", "sam2.modeling.sam.transformer"]:
+        sys.modules[name] = types.ModuleType(name)
+    fake = types.ModuleType("sam_utils"); fake.build_sam2_video_predictor = lambda *a, **k: None
+    sys.modules["sam_utils"] = fake
 sys.path.insert(0, f"{WORK}/Wan2.2/wan/modules/animate/preprocess")
 from process_pipepline import ProcessPipeline
 pp = ProcessPipeline(det_checkpoint_path=f"{WORK}/ck/process_checkpoint/det/yolov10m.onnx",
                      pose2d_checkpoint_path=f"{WORK}/ck/process_checkpoint/pose2d/vitpose_h_wholebody.onnx",
-                     sam_checkpoint_path=None, flux_kontext_path=None)
+                     sam_checkpoint_path=(f"{WORK}/ck/process_checkpoint/sam2/sam2_hiera_large.pt" if REPLACE else None), flux_kontext_path=None)
 pre = f"{WORK}/pre"; os.makedirs(pre, exist_ok=True)
 pp(video_path=f"{WORK}/src.mp4", refer_image_path=f"{WORK}/ref.png", output_path=pre,
-   resolution_area=P["aire"], fps=P["fps"], retarget_flag=False, use_flux=False, replace_flag=False)
+   resolution_area=P["aire"], fps=P["fps"], retarget_flag=False, use_flux=False, replace_flag=REPLACE)
 log("pretraitement ok", os.listdir(pre))
 del pp
 import gc, torch; gc.collect(); torch.cuda.empty_cache()
-for f in ["src_pose.mp4", "src_face.mp4"]:
+for f in ["src_pose.mp4", "src_face.mp4", "src_mask.mp4"]:
     if os.path.exists(f"{pre}/{f}"): shutil.copy(f"{pre}/{f}", f"{OUT}/{f}")
 
 # ---------- 4. generation ----------
@@ -130,6 +148,9 @@ except Exception as e: log("tiling vae indisponible", e)
 log("pipeline charge")
 
 pose = load_video(f"{pre}/src_pose.mp4"); face = load_video(f"{pre}/src_face.mp4")
+extra = {}
+if REPLACE:
+    extra = dict(background_video=load_video(f"{pre}/src_bg.mp4"), mask_video=load_video(f"{pre}/src_mask.mp4"))
 ref = load_image(f"{WORK}/ref.png")
 h, w = pose[0].height, pose[0].width
 log("frames", len(pose), "taille", w, h, "memoire GPU", torch.cuda.memory_allocated()//2**20, "Mo")
@@ -137,8 +158,12 @@ seg = 77
 def cb(p, i, t, kw):
     log(f"etape {i+1}"); return kw
 out = pipe(image=ref, pose_video=pose, face_video=face, prompt_embeds=pe, height=h, width=w,
-           segment_frame_length=seg, num_inference_steps=P["steps"], mode="animate", guidance_scale=1.0,
+           segment_frame_length=seg, num_inference_steps=P["steps"], mode=P["mode"], **extra, guidance_scale=1.0,
            generator=torch.Generator("cpu").manual_seed(P["seed"]), callback_on_step_end=cb, output_type="np").frames[0]
 export_to_video(out, f"{WORK}/chat_brut.mp4", fps=P["fps"])
-sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 {OUT}/chat.mp4")
+if P.get("garder_son"):
+    sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -ss {P['debut_s']} -t {P['duree_s']} -i {WORK}/src_full.mp4 "
+       f"-map 0:v -map 1:a? -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest {OUT}/chat.mp4")
+else:
+    sh(f"ffmpeg -v error -y -i {WORK}/chat_brut.mp4 -c:v libx264 -pix_fmt yuv420p -crf 18 {OUT}/chat.mp4")
 log("FINI", f"{(time.time()-T0)/60:.1f} min")
