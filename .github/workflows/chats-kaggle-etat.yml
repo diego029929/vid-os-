@@ -19,6 +19,7 @@ jobs:
         run: |
           mkdir -p /tmp/e
           kaggle kernels status diediefer/chat-danse > /tmp/e/statut.txt 2>&1 || true
+          kaggle quota >> /tmp/e/statut.txt 2>&1 || true
           timeout 60 kaggle kernels logs -f diediefer/chat-danse > /tmp/e/journal-direct.txt 2>&1 || true
           tail -c 20000 /tmp/e/journal-direct.txt > /tmp/e/journal-fin.txt; rm /tmp/e/journal-direct.txt
           cat /tmp/e/statut.txt; tail -40 /tmp/e/journal-fin.txt
