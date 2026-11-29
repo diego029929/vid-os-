@@ -1,5 +1,5 @@
 {
-  "nom": "test-5-rapide-10s",
+  "nom": "test-6-rapide-10s",
   "params": {
     "duree_s": 10.0,
     "steps": 6,

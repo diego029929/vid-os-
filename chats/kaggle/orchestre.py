@@ -10,7 +10,14 @@ J = open(os.path.join(SORTIE, "orchestre.txt"), "a")
 def log(*a):
     m = time.strftime("%H:%M:%S ") + " ".join(str(x) for x in a); print(m, flush=True); J.write(m + "\n"); J.flush()
 
-api = KaggleApi(); api.authenticate()
+api = KaggleApi()
+for essai in range(6):  # Kaggle refuse parfois la cle quelques minutes : on reessaie
+    try:
+        api.authenticate(); break
+    except (SystemExit, Exception) as e:
+        log("connexion Kaggle ratee, nouvel essai dans 60 s", type(e).__name__); time.sleep(60)
+else:
+    sys.exit(1)
 user = api.config_values.get("username")
 log("compte kaggle:", user)
 slug = "chat-danse"
