@@ -20,7 +20,12 @@ else:
     sys.exit(1)
 user = api.config_values.get("username")
 log("compte kaggle:", user)
-slug = "chat-danse"
+slug = L.get("slug", "chat-danse")
+for vieux in L.get("supprimer", []):  # programme bloque en file d'attente : on le supprime (ca l'annule)
+    try:
+        api.kernels_delete(vieux, no_confirm=True); log("supprime:", vieux)
+    except Exception as e:
+        log("suppression impossible:", vieux, repr(e)[:200])
 ref = f"{user}/{slug}"
 
 d = "/tmp/kernel"; shutil.rmtree(d, ignore_errors=True); os.makedirs(d)
@@ -31,7 +36,7 @@ entete = ("import os, json\nos.environ['CHAT_PARAMS'] = " + repr(json.dumps(L.ge
           + "os.environ['CHAT_CLE'] = " + repr(cle) + "\n")
 open(f"{d}/chat_danse.py", "w").write(entete + code)
 json.dump({"id": ref, "title": slug, "code_file": "chat_danse.py", "language": "python", "kernel_type": "script",
-           "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
+           "is_private": True, "enable_gpu": True, "enable_internet": True, 
            "dataset_sources": [], "competition_sources": [], "kernel_sources": []}, open(f"{d}/kernel-metadata.json", "w"))
 
 r = api.kernels_push(d, timeout=str(6 * 3600))

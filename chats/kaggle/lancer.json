@@ -1,5 +1,5 @@
 {
-  "nom": "chat-danse-02",
+  "nom": "chat-danse-02b",
   "params": {
     "video": "https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc",
     "debut_s": 0.0,
@@ -8,5 +8,9 @@
     "garder_son": true,
     "steps": 6,
     "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors"
-  }
+  },
+  "slug": "chat-danse-b",
+  "supprimer": [
+    "diediefer/chat-danse"
+  ]
 }
