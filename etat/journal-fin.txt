@@ -1,87 +1,0 @@
-[    0s] params {"video": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4", "image": "https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png", "debut_s": 0.0, "duree_s": 10.0, "prompt": "a photorealistic orange tabby cat dancing on its hind legs, realistic fur, natural lighting, smooth motion", "steps": 6, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf", "aire": [480, 832], "fps": 30, "seed": 42, "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors", "lora_poids": 1.0}
-[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv
-[    0s] $ pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict
-[   37s] $ curl -sL -o /tmp/w/src_full.mp4 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/kat.mp4'
-[   38s] $ curl -sL -o /tmp/w/ref_img 'https://huggingface.co/spaces/alexnasa/Wan2.2-Animate-ZEROGPU/resolve/main/examples/cat.png'
-[   38s] $ ffmpeg -v error -y -ss 0.0 -t 10.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4
-[   44s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2
-Fetching 395 files:   0%|          | 0/395 [00:00<?, ?it/s]Fetching 395 files:   0%|          | 1/395 [00:01<07:40,  1.17s/it]Fetching 395 files:   5%|â         | 21/395 [00:01<00:16, 22.39it/s]Fetching 395 files:   8%|â         | 33/395 [00:01<00:15, 23.94it/s]Fetching 395 files:  10%|â         | 41/395 [00:02<00:14, 24.57it/s]Fetching 395 files:  12%|ââ        | 48/395 [00:02<00:15, 22.43it/s]Fetching 395 files:  14%|ââ        | 56/395 [00:02<00:11, 28.62it/s]Fetching 395 files:  16%|ââ        | 63/395 [00:02<00:10, 31.99it/s]Fetching 395 files:  17%|ââ        | 69/395 [00:02<00:09, 34.21it/s]Fetching 395 files:  19%|ââ        | 74/395 [00:03<00:11, 28.87it/s]Fetching 395 files:  20%|ââ        | 80/395 [00:03<00:11, 27.14it/s]Fetching 395 files:  22%|âââ       | 88/395 [00:03<00:09, 30.81it/s]Fetching 395 files:  24%|âââ       | 96/395 [00:03<00:08, 33.37it/s]Fetching 395 files:  25%|âââ       | 100/395 [00:03<00:08, 33.28it/s]Fetching 395 files:  26%|âââ       | 104/395 [00:04<00:09, 29.40it/s]Fetching 395 files:  28%|âââ       | 109/395 [00:04<00:09, 31.18it/s]Fetching 395 files:  29%|âââ       | 114/395 [00:04<00:08, 34.72it/s]Fetching 395 files:  30%|âââ       | 119/395 [00:04<00:07, 34.80it/s]Fetching 395 files:  31%|âââ       | 123/395 [00:04<00:08, 33.34it/s]Fetching 395 files:  32%|ââââ      | 127/395 [00:04<00:07, 34.68it/s]Fetching 395 files:  33%|ââââ      | 131/395 [00:04<00:08, 31.73it/s]Fetching 395 files:  34%|ââââ      | 135/395 [00:04<00:08, 31.97it/s]Fetching 395 files:  35%|ââââ      | 140/395 [00:05<00:07, 36.07it/s]Fetching 395 files:  36%|ââââ      | 144/395 [00:05<00:07, 32.81it/s]Fetching 395 files:  37%|ââââ      | 148/395 [00:05<00:07, 34.35it/s]Fetching 395 files:  38%|ââââ      | 152/395 [00:05<00:07, 30.50it/s]Fetching 395 files:  40%|ââââ      | 157/395 [00:05<00:06, 34.69it/s]Fetching 395 files:  41%|ââââ      | 161/395 [00:05<00:07, 31.45it/s]Fetching 395 files:  42%|âââââ     | 166/395 [00:05<00:06, 33.93it/s]Fetching 395 files:  43%|âââââ     | 170/395 [00:06<00:07, 28.64it/s]Fetching 395 files:  44%|âââââ     | 175/395 [00:06<00:06, 32.74it/s]Fetching 395 files:  45%|âââââ     | 179/395 [00:06<00:06, 32.65it/s]Fetching 395 files:  46%|âââââ     | 183/395 [00:06<00:06, 31.81it/s]Fetching 395 files:  47%|âââââ     | 187/395 [00:06<00:06, 33.15it/s]Fetching 395 files:  48%|âââââ     | 191/395 [00:06<00:06, 29.58it/s]Fetching 395 files:  50%|âââââ     | 198/395 [00:06<00:05, 34.06it/s]Fetching 395 files:  51%|âââââ     | 202/395 [00:07<00:05, 32.40it/s]Fetching 395 files:  52%|ââââââ    | 207/395 [00:07<00:06, 30.62it/s]Fetching 395 files:  54%|ââââââ    | 213/395 [00:07<00:05, 36.06it/s]Fetching 395 files:  55%|ââââââ    | 217/395 [00:07<00:05, 34.10it/s]Fetching 395 files:  56%|ââââââ    | 221/395 [00:07<00:05, 32.59it/s]Fetching 395 files:  57%|ââââââ    | 225/395 [00:07<00:05, 33.78it/s]Fetching 395 files:  58%|ââââââ    | 230/395 [00:07<00:04, 34.32it/s]Fetching 395 files:  59%|ââââââ    | 234/395 [00:07<00:04, 34.63it/s]Fetching 395 files:  60%|ââââââ    | 238/395 [00:08<00:04, 34.59it/s]Fetching 395 files:  61%|âââââââ   | 242/395 [00:08<00:04, 35.10it/s]Fetching 395 files:  62%|âââââââ   | 246/395 [00:08<00:05, 25.93it/s]Fetching 395 files:  64%|âââââââ   | 252/395 [00:08<00:04, 32.39it/s]Fetching 395 files:  65%|âââââââ   | 256/395 [00:08<00:04, 31.41it/s]Fetching 395 files:  66%|âââââââ   | 260/395 [00:08<00:04, 29.84it/s]Fetching 395 files:  67%|âââââââ   | 264/395 [00:09<00:05, 26.03it/s]Fetching 395 files:  68%|âââââââ   | 268/395 [00:09<00:10, 12.60it/s]Fetching 395 files:  70%|âââââââ   | 278/395 [00:10<00:07, 14.97it/s]Fetching 395 files:  71%|âââââââ   | 281/395 [00:10<00:07, 16.22it/s]Fetching 395 files:  72%|ââââââââ  | 286/395 [00:10<00:07, 14.73it/s]Fetching 395 files:  73%|ââââââââ  | 288/395 [00:10<00:07, 13.98it/s]Fetching 395 files:  74%|ââââââââ  | 294/395 [00:12<00:14,  7.06it/s]Fetching 395 files:  77%|ââââââââ  | 304/395 [00:13<00:09,  9.46it/s]Fetching 395 files:  79%|ââââââââ  | 312/395 [00:13<00:06, 12.53it/s]Fetching 395 files:  79%|ââââââââ  | 314/395 [00:15<00:13,  6.22it/s]Fetching 395 files:  82%|âââââââââ | 323/395 [00:15<00:08,  8.02it/s]Fetching 395 files:  83%|âââââââââ | 327/395 [00:15<00:07,  9.13it/s]Fetching 395 files:  84%|âââââââââ | 331/395 [00:16<00:06,  9.43it/s]Fetching 395 files:  86%|âââââââââ | 338/395 [00:16<00:04, 12.85it/s]Fetching 395 files:  86%|âââââââââ | 341/395 [00:19<00:13,  3.90it/s]Fetching 395 files:  88%|âââââââââ | 349/395 [00:20<00:09,  5.00it/s]Fetching 395 files:  90%|âââââââââ | 357/395 [00:20<00:05,  7.02it/s]Fetching 395 files:  91%|âââââââââ | 359/395 [00:21<00:05,  6.92it/s]Fetching 395 files:  92%|ââââââââââ| 365/395 [00:21<00:03,  8.82it/s]Fetching 395 files:  93%|ââââââââââ| 367/395 [00:21<00:03,  8.44it/s]Fetching 395 files:  95%|ââââââââââ| 374/395 [00:22<00:01, 10.79it/s]Fetching 395 files:  95%|ââââââââââ| 376/395 [00:23<00:03,  5.57it/s]Fetching 395 files:  97%|ââââââââââ| 384/395 [00:24<00:01,  7.93it/s]Fetching 395 files:  98%|ââââââââââ| 386/395 [00:24<00:01,  8.24it/s]Fetching 395 files:  99%|ââââââââââ| 392/395 [00:26<00:00,  5.47it/s]Fetching 395 files: 100%|ââââââââââ| 395/395 [00:26<00:00, 15.14it/s]
-[   71s] process_checkpoint ok
-WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
-I0000 00:00:1795921544.227309       7 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
-Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.
-Flax classes are deprecated and will be removed in Diffusers v0.40.0. We recommend migrating to PyTorch classes or pinning your version of Diffusers.
-[0;93m2026-11-29 03:05:50.553390308 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
-[0;93m2026-11-29 03:05:53.128695363 [W:onnxruntime:Default, onnxruntime_pybind_state.cc:824 operator()] No registered plugin EP device found for 'CUDAExecutionProvider' with device_id=0[m
-2026-11-29 03:05:53.691 +00:00 | INFO     | process_pipepline:__call__:127 - Processing reference image: /tmp/w/ref.png
-2026-11-29 03:05:54.893 +00:00 | INFO     | process_pipepline:__call__:138 - Processing template video: /tmp/w/src.mp4
-frame_num: 300
-video_fps: 30.0
-fps: 30
-target_num: 300
-2026-11-29 03:05:55.698 +00:00 | INFO     | process_pipepline:__call__:163 - Processing pose meta
-MoviePy - Building video /tmp/w/pre/src_face.mp4.
-MoviePy - Writing video /tmp/w/pre/src_face.mp4
-
-MoviePy - Done !
-MoviePy - video ready /tmp/w/pre/src_face.mp4
-MoviePy - Building video /tmp/w/pre/src_pose.mp4.
-MoviePy - Writing video /tmp/w/pre/src_pose.mp4
-
-MoviePy - Done !
-MoviePy - video ready /tmp/w/pre/src_pose.mp4
-[  163s] pretraitement ok ['src_pose.mp4', 'src_ref.png', 'src_face.mp4']
-[  207s] gguf telecharge
-frame_index:   0%|          | 0/300 [00:00<?, ?it/s, now=None]frame_index:  21%|ââ        | 63/300 [00:00<00:00, 385.93it/s, now=None]frame_index:  34%|ââââ      | 102/300 [00:00<00:01, 170.77it/s, now=None]frame_index:  42%|âââââ     | 125/300 [00:00<00:01, 132.43it/s, now=None]frame_index:  47%|âââââ     | 141/300 [00:01<00:01, 110.38it/s, now=None]frame_index:  51%|ââââââ    | 154/300 [00:01<00:01, 100.96it/s, now=None]frame_index:  55%|ââââââ    | 165/300 [00:01<00:01, 101.69it/s, now=None]frame_index:  59%|ââââââ    | 178/300 [00:01<00:01, 102.39it/s, now=None]frame_index:  64%|âââââââ   | 191/300 [00:01<00:01, 107.95it/s, now=None]frame_index:  68%|âââââââ   | 203/300 [00:01<00:00, 107.78it/s, now=None]frame_index:  72%|ââââââââ  | 215/300 [00:01<00:00, 103.78it/s, now=None]frame_index:  75%|ââââââââ  | 226/300 [00:01<00:00, 100.59it/s, now=None]frame_index:  79%|ââââââââ  | 238/300 [00:02<00:00, 104.97it/s, now=None]frame_index:  83%|âââââââââ | 250/300 [00:02<00:00, 105.10it/s, now=None]frame_index:  87%|âââââââââ | 261/300 [00:02<00:00, 105.89it/s, now=None]frame_index:  91%|âââââââââ | 272/300 [00:02<00:00, 103.84it/s, now=None]frame_index:  94%|ââââââââââ| 283/300 [00:02<00:00, 102.41it/s, now=None]frame_index:  98%|ââââââââââ| 294/300 [00:02<00:00, 103.59it/s, now=None]                                                                         frame_index:   0%|          | 0/300 [00:00<?, ?it/s, now=None]frame_index:  18%|ââ        | 55/300 [00:00<00:00, 543.74it/s, now=None]frame_index:  37%|ââââ      | 110/300 [00:00<00:00, 201.72it/s, now=None]frame_index:  47%|âââââ     | 141/300 [00:00<00:00, 189.88it/s, now=None]frame_index:  55%|ââââââ    | 166/300 [00:00<00:00, 181.25it/s, now=None]frame_index:  63%|âââââââ   | 188/300 [00:00<00:00, 182.11it/s, now=None]frame_index:  70%|âââââââ   | 209/300 [00:01<00:00, 173.91it/s, now=None]frame_index:  76%|ââââââââ  | 228/300 [00:01<00:00, 170.75it/s, now=None]frame_index:  82%|âââââââââ | 246/300 [00:01<00:00, 167.75it/s, now=None]frame_index:  88%|âââââââââ | 264/300 [00:01<00:00, 169.14it/s, now=None]frame_index:  94%|ââââââââââ| 283/300 [00:01<00:00, 173.42it/s, now=None]                                                                         `torch_dtype` is deprecated! Use `dtype` instead!
-Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files:  33%|ââââ      | 1/3 [00:48<01:37, 48.80s/it]Fetching 3 files: 100%|ââââââââââ| 3/3 [00:48<00:00, 16.27s/it]
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|ââââââââââ| 3/3 [00:00<00:00, 44.25it/s]
-[  382s] texte encode
-Quantized parameter condition_embedder.time_embedder.linear_1.weight is required to remain in FP32, dequantizing now.
-Quantized parameter condition_embedder.time_embedder.linear_2.weight is required to remain in FP32, dequantizing now.
-Some weights of the model checkpoint were not used when initializing WanAnimateTransformer3DModel: 
- ['motion_encoder.enc.net_app.convs.1.conv2.0.kernel, motion_encoder.enc.net_app.convs.1.skip.0.kernel, motion_encoder.enc.net_app.convs.2.conv2.0.kernel, motion_encoder.enc.net_app.convs.2.skip.0.kernel, motion_encoder.enc.net_app.convs.3.conv2.0.kernel, motion_encoder.enc.net_app.convs.3.skip.0.kernel, motion_encoder.enc.net_app.convs.4.conv2.0.kernel, motion_encoder.enc.net_app.convs.4.skip.0.kernel, motion_encoder.enc.net_app.convs.5.conv2.0.kernel, motion_encoder.enc.net_app.convs.5.skip.0.kernel, motion_encoder.enc.net_app.convs.6.conv2.0.kernel, motion_encoder.enc.net_app.convs.6.skip.0.kernel, motion_encoder.enc.net_app.convs.7.conv2.0.kernel, motion_encoder.enc.net_app.convs.7.skip.0.kernel']
-Fetching 16 files:   0%|          | 0/16 [00:00<?, ?it/s]Fetching 16 files:   6%|â         | 1/16 [00:00<00:04,  3.27it/s]Fetching 16 files:  12%|ââ        | 2/16 [00:06<00:48,  3.50s/it]Fetching 16 files: 100%|ââââââââââ| 16/16 [00:06<00:00,  2.65it/s]
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|ââ        | 1/6 [00:06<00:32,  6.56s/it]Loading pipeline components...:  33%|ââââ      | 2/6 [00:07<00:12,  3.24s/it]Loading pipeline components...:  83%|âââââââââ | 5/6 [00:08<00:01,  1.08s/it]Loading pipeline components...: 100%|ââââââââââ| 6/6 [00:08<00:00,  1.17it/s]Loading pipeline components...: 100%|ââââââââââ| 6/6 [00:08<00:00,  1.39s/it]
-There are modules in AutoencoderKLWan that should be kept in float32: []. Casting directly with `to()` can lead to inconsistent results; set `torch_dtype` in `from_pretrained()` instead to keep these modules in float32.
-Loading rapide was unsuccessful with the following error: 
-Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported
-[  443s] LoRA impossible, on garde 12 etapes sans LoRA : ImportError('Found an incompatible version of torchao. Found version 0.10.0, but only versions above 0.16.0 are supported')
-Using streams is only supported for num_blocks_per_group=1. Got config.num_blocks_per_group=2. Setting it to 1.
-[  453s] pipeline charge
-[  455s] frames 300 taille 480 800 memoire GPU 1687 Mo
-[  982s] etape 1
-[ 1121s] etape 2
-[ 1259s] etape 3
-[ 1397s] etape 4
-[ 1535s] etape 5
-[ 1673s] etape 6
-[ 1811s] etape 7
-[ 1949s] etape 8
-[ 2087s] etape 9
-[ 2226s] etape 10
-[ 2364s] etape 11
-[ 2502s] etape 12
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|â         | 1/12 [02:19<25:33, 139.37s/it] 17%|ââ        | 2/12 [04:38<23:09, 138.95s/it] 25%|âââ       | 3/12 [06:56<20:47, 138.57s/it] 33%|ââââ      | 4/12 [09:14<18:28, 138.61s/it] 42%|âââââ     | 5/12 [11:32<16:08, 138.40s/it] 50%|âââââ     | 6/12 [13:50<13:49, 138.23s/it] 58%|ââââââ    | 7/12 [16:08<11:30, 138.17s/it] 67%|âââââââ   | 8/12 [18:26<09:12, 138.11s/it] 75%|ââââââââ  | 9/12 [20:44<06:54, 138.02s/it] 83%|âââââââââ | 10/12 [23:03<04:36, 138.25s/it] 92%|ââââââââââ| 11/12 [25:21<02:18, 138.23s/it]100%|ââââââââââ| 12/12 [27:38<00:00, 137.98s/it]100%|ââââââââââ| 12/12 [27:38<00:00, 138.25s/it]
-[ 3232s] etape 1
-[ 3369s] etape 2
-[ 3507s] etape 3
-[ 3645s] etape 4
-[ 3784s] etape 5
-[ 3922s] etape 6
-[ 4061s] etape 7
-[ 4199s] etape 8
-[ 4336s] etape 9
-[ 4475s] etape 10
-[ 4613s] etape 11
-[ 4751s] etape 12
-  0%|          | 0/12 [00:00<?, ?it/s]  8%|â         | 1/12 [02:17<25:17, 137.95s/it] 17%|ââ        | 2/12 [04:35<22:58, 137.85s/it] 25%|âââ       | 3/12 [06:53<20:41, 137.94s/it] 33%|ââââ      | 4/12 [09:11<18:23, 138.00s/it] 42%|âââââ     | 5/12 [11:30<16:06, 138.09s/it] 50%|âââââ     | 6/12 [13:48<13:49, 138.26s/it] 58%|ââââââ    | 7/12 [16:07<11:32, 138.40s/it] 67%|âââââââ   | 8/12 [18:25<09:12, 138.15s/it] 75%|ââââââââ  | 9/12 [20:42<06:54, 138.07s/it] 83%|âââââââââ | 10/12 [23:01<04:36, 138.13s/it] 92%|ââââââââââ| 11/12 [25:19<02:18, 138.22s/it]100%|ââââââââââ| 12/12 [27:37<00:00, 138.13s/it]100%|ââââââââââ| 12/12 [27:37<00:00, 138.13s/it]
-[ 5484s] etape 1
-[ 5624s] etape 2
-[ 5763s] etape 3
-[ 5902s] etape 4
-[ 6041s] etape 5
-[ 6181s] etape 6
-[ 6321s] etape 7
-[ 6460s] etape 8
-[ 6599s] etape 9
-[ 6738s] etape 10
