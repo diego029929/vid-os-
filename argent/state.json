@@ -5,7 +5,7 @@
   "18:00",
   "20:00"
  ],
- "next_episode": 10,
+ "next_episode": 13,
  "published": [
   {
    "file": "episodes/argent/argent-001.json",
@@ -120,6 +120,45 @@
    "format": "astuce",
    "ambiance": "nuit",
    "style_visuel": "décors de nuit + perso en action (option recommandée du 28/11)"
+  },
+  {
+   "file": "episodes/argent/argent-010.json",
+   "date": "2026-11-30",
+   "creneau": "10:00",
+   "sujet": "frais bancaires (relevé de janvier, plafond 8 €/80 €, mobilité bancaire)",
+   "title": "Ta banque te prend peut-être des frais sans que tu le voies",
+   "accroche": "perso_sonne_frais",
+   "texte_accroche": "Ta banque te prend des frais en douce ? 🏦",
+   "zernio_id": "6b0d082aa4b6e1cd7b41059a",
+   "format": "astuce",
+   "ambiance": "bleu",
+   "style_visuel": "décors de nuit + perso en action (gardé : meilleur temps moyen le 29/11)"
+  },
+  {
+   "file": "episodes/argent/argent-011.json",
+   "date": "2026-11-30",
+   "creneau": "18:00",
+   "sujet": "pièges du supermarché (liste, ventre vide, rayons, caisses)",
+   "title": "Le supermarché est fait pour que tu dépenses plus",
+   "accroche": "perso_marche_ticket",
+   "texte_accroche": "Le magasin veut que tu achètes plus 🛒",
+   "zernio_id": "6b0d082b17bd817871a8a765",
+   "format": "astuce",
+   "ambiance": "nuit",
+   "style_visuel": "décors de nuit + perso en action (gardé : meilleur temps moyen le 29/11)"
+  },
+  {
+   "file": "episodes/argent/argent-012.json",
+   "date": "2026-11-30",
+   "creneau": "20:00",
+   "sujet": "eau (mousseur, pomme de douche, chasse double)",
+   "title": "Un petit objet peut faire baisser ta facture d'eau",
+   "accroche": "perso_peur_eau",
+   "texte_accroche": "Ta facture d'eau peut baisser 🚿",
+   "zernio_id": "6b0d082b17bd817871a8a769",
+   "format": "astuce",
+   "ambiance": "nuit",
+   "style_visuel": "décors de nuit + perso en action (gardé : meilleur temps moyen le 29/11)"
   }
  ],
  "voix": {

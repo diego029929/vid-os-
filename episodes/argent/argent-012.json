@@ -1,0 +1,119 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "nuit",
+ "accroche": "perso_peur_eau",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "19:58:00",
+ "heure_tel": "19:58",
+ "title": "Un petit objet peut faire baisser ta facture d'eau",
+ "caption": "Douche ou bain ? Écris un mot 🚿 #fyp #pourtoi #foryou #economies #budget #astuce #eau #facture #ecogeste",
+ "texte_accroche": "Ta facture d'eau peut baisser 🚿",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Ta facture d'eau peut baisser, sans changer tes habitudes.",
+   "vue": "sdb",
+   "hero": "peur",
+   "cadre": "gros"
+  },
+  {
+   "voice": "Chaque fois que tu ouvres le robinet, tu paies l'eau, et souvent l'énergie pour la chauffer.",
+   "tel": {
+    "type": "notif",
+    "app": "EAU",
+    "titre": "Facture d'eau",
+    "texte": "Consommation en hausse · à payer (exemple)",
+    "heure": "19:58",
+    "date": "lundi 30 novembre"
+   },
+   "cadre": "zoom"
+  },
+  {
+   "voice": "Voici trois astuces simples pour en gaspiller moins.",
+   "vue": "couloir",
+   "hero": "marche"
+  },
+  {
+   "voice": "Pour commencer, mets un mousseur sur tes robinets.",
+   "regle": {
+    "n": 1,
+    "txt": "Un mousseur\nau robinet"
+   }
+  },
+  {
+   "voice": "C'est un petit embout qui mélange l'eau avec de l'air : le jet est le même, avec moins d'eau.",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Selon l'association Que Choisir, ça fait baisser l'eau utilisée d'un tiers, voire de moitié.",
+   "tel": {
+    "type": "notif",
+    "app": "ROBINET",
+    "titre": "Avec un mousseur",
+    "texte": "De 30 % à 50 % d'eau en moins",
+    "heure": "19:59",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "Deuxième astuce : change ta pomme de douche.",
+   "regle": {
+    "n": 2,
+    "txt": "Une douche\néconome"
+   },
+   "retry": 1
+  },
+  {
+   "voice": "Une vieille pomme de douche, c'est jusqu'à vingt litres par minute. Une pomme économe, deux fois moins.",
+   "vue": "sdb",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Et ça fait moins d'eau chaude à payer.",
+   "vue": "escalier",
+   "hero": "marche"
+  },
+  {
+   "voice": "Troisième astuce : regarde ta chasse d'eau.",
+   "regle": {
+    "n": 3,
+    "txt": "Chasse à\ndeux boutons"
+   }
+  },
+  {
+   "voice": "Une chasse classique peut utiliser jusqu'à douze litres. Avec deux boutons, souvent trois à six.",
+   "vue": "salon",
+   "hero": "debout"
+  },
+  {
+   "voice": "Ce sont des petits gestes, mais tu les fais tous les jours.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true
+  },
+  {
+   "voice": "Commence par le mousseur : c'est le plus simple à installer.",
+   "tel": {
+    "type": "notif",
+    "app": "EAU",
+    "titre": "Facture d'eau",
+    "texte": "Consommation en hausse · à payer (exemple)",
+    "heure": "19:58",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "Et toi, tu préfères la #douche# ou le #bain# ? Écris un mot.",
+   "vue": "sdb",
+   "hero": "peur",
+   "cadre": "gros"
+  }
+ ]
+}

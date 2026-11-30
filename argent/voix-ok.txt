@@ -32,3 +32,12 @@ seule (entendu « premier astuce » 2 fois) → « Pour commencer » ; « Toi, t
 habitation. » en fin de phrase (fin avalée) ; « le trente et un, soixante-dix-neuf » (3179) : sortie floue, gardée
 avec retry 2 après comparaison de 4 tirages. Toujours retranscrire la vidéo finale entière : un mot juste seul peut
 sortir faux une fois collé aux autres.
+
+30/11 : la voix parle plus vite qu'avant → le brouillon (--brouillon) ne donne PAS la bonne durée (46 s en brouillon, 72 s
+en rendu complet avec 3 plans de plus) ; se fier au rendu complet : 14 plans / 900-940 caractères = 55-59 s.
+loudnorm seul laisse une crête à +0,9 dB → utiliser `loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.8:level=false` (crête ≈ -1,7 dB).
+Mots / tournures à éviter : « Mis bout à bout » (→ « mi-bou tabou ») ; « méfie-toi » (→ « mais chie-toi » !) → « attention aux » ;
+« Une économe » (→ « une économie ») → « une pomme économe » ; « autant d'eau chaude en moins » (→ « au moins ») ;
+« plutôt douche ou bain » (→ « doux Choubain ») → « tu préfères la douche ou le bain » ; « se visse » (→ « se vise ») ;
+« ton compte est à découvert » (→ « t'a découvert » dans la vidéo entière) → « quand tu dépasses ton découvert autorisé » ;
+« elle doit te l'envoyer » / « t'envoyer » en milieu de phrase (pronom avalé ou répétition finale) → « ta banque doit te donner ».

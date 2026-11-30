@@ -1,0 +1,124 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "nuit",
+ "accroche": "perso_marche_ticket",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "17:58:00",
+ "heure_tel": "17:58",
+ "title": "Le supermarché est fait pour que tu dépenses plus",
+ "caption": "Tu fais une liste avant les courses ? Réponds oui ou non 🛒 #fyp #pourtoi #foryou #economies #budget #courses #supermarche #bonplan #astuce",
+ "texte_accroche": "Le magasin veut que tu achètes plus 🛒",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Le supermarché est rangé pour que tu achètes *plus*.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true,
+   "cadre": "gros"
+  },
+  {
+   "voice": "Tu venais pour du pain et du lait, et tu ressors avec un sac plein.",
+   "tel": {
+    "type": "notif",
+    "app": "COURSES",
+    "titre": "Ticket de caisse",
+    "texte": "Total : 87,40 € (exemple) · 23 articles",
+    "heure": "17:58",
+    "date": "lundi 30 novembre"
+   },
+   "cadre": "zoom",
+   "retry": 1
+  },
+  {
+   "voice": "Ce n'est pas un hasard. Voici comment ne plus te faire avoir.",
+   "vue": "station",
+   "hero": "peur"
+  },
+  {
+   "voice": "Pour commencer, écris une liste avant de partir.",
+   "regle": {
+    "n": 1,
+    "txt": "Fais une\nliste"
+   }
+  },
+  {
+   "voice": "Regarde ce qu'il reste dans ton frigo, note ce qui manque, et achète seulement ça.",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Deuxième astuce : ne fais jamais les courses le ventre vide.",
+   "regle": {
+    "n": 2,
+    "txt": "Jamais le\nventre vide"
+   }
+  },
+  {
+   "voice": "Quand tu as faim, tout te donne envie, et le panier se remplit vite.",
+   "vue": "couloir",
+   "hero": "marche"
+  },
+  {
+   "voice": "Troisième astuce : regarde en haut et en bas des rayons.",
+   "regle": {
+    "n": 3,
+    "txt": "Regarde en\nhaut et en bas"
+   },
+   "retry": 1
+  },
+  {
+   "voice": "Les produits à la hauteur de tes yeux sont souvent les plus mis en avant, pas les moins chers.",
+   "tel": {
+    "type": "notif",
+    "app": "RAYON",
+    "titre": "À hauteur des yeux",
+    "texte": "Souvent les plus mis en avant",
+    "heure": "17:59",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "En haut ou en bas, tu trouves souvent la même chose pour moins cher.",
+   "vue": "salon",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Dernière astuce : attention aux bonbons près des caisses.",
+   "regle": {
+    "n": 4,
+    "txt": "Attention\naux caisses"
+   }
+  },
+  {
+   "voice": "Ils sont placés là exprès, pendant que tu attends ton tour.",
+   "vue": "rue",
+   "hero": "debout",
+   "pluie": true
+  },
+  {
+   "voice": "Avec ces réflexes, tu dépenses moins à chaque passage en caisse.",
+   "tel": {
+    "type": "notif",
+    "app": "COURSES",
+    "titre": "Ticket de caisse",
+    "texte": "Total : 87,40 € (exemple) · 23 articles",
+    "heure": "17:58",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "Et toi, tu fais une liste avant les courses ? Réponds #oui# ou #non#.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true,
+   "cadre": "gros"
+  }
+ ]
+}

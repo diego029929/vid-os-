@@ -1,0 +1,122 @@
+{
+ "style": "nuit",
+ "theme": "argent",
+ "format": "astuce",
+ "ambiance": "bleu",
+ "accroche": "perso_sonne_frais",
+ "series": "ASTUCES ARGENT",
+ "etiquette": "ASTUCE",
+ "heure": "09:58:00",
+ "heure_tel": "09:58",
+ "title": "Ta banque te prend peut-être des frais sans que tu le voies",
+ "caption": "Combien ta banque t'a pris cette année ? Écris le chiffre 🏦 #fyp #pourtoi #foryou #argent #economies #budget #banque #fraisbancaires #astuce",
+ "texte_accroche": "Ta banque te prend des frais en douce ? 🏦",
+ "hero": {
+  "couleur": "#22b3a0"
+ },
+ "beats": [
+  {
+   "voice": "Ta banque te prend des *frais*, et tu ne les vois même pas.",
+   "vue": "chambre",
+   "hero": "sonne",
+   "cadre": "gros",
+   "neige": true
+  },
+  {
+   "voice": "Des petites lignes de quelques euros, qu'on ne lit jamais sur le relevé.",
+   "tel": {
+    "type": "notif",
+    "app": "BANQUE",
+    "titre": "Frais du mois",
+    "texte": "Commission d'intervention · −8,00 € (exemple)",
+    "heure": "09:58",
+    "date": "lundi 30 novembre"
+   },
+   "cadre": "zoom"
+  },
+  {
+   "voice": "Au bout d'une année, ça peut faire beaucoup.",
+   "vue": "rue",
+   "hero": "marche",
+   "pluie": true
+  },
+  {
+   "voice": "D'abord, ouvre le récap que ta banque t'envoie chaque janvier.",
+   "regle": {
+    "n": 1,
+    "txt": "Ouvre le récap\nde janvier"
+   }
+  },
+  {
+   "voice": "Chaque année, ta banque doit te donner le total des frais payés.",
+   "tel": {
+    "type": "notif",
+    "app": "BANQUE",
+    "titre": "Relevé annuel de frais",
+    "texte": "Total des frais payés l'an dernier",
+    "heure": "10:00",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "Abonnements, cartes, incidents : tout est écrit, ligne par ligne.",
+   "vue": "cuisine",
+   "hero": "debout"
+  },
+  {
+   "voice": "Deuxième astuce : regarde les frais d'incidents.",
+   "regle": {
+    "n": 2,
+    "txt": "Les frais\nd'incidents"
+   }
+  },
+  {
+   "voice": "Quand tu dépasses ton découvert autorisé, la banque peut te prendre des frais.",
+   "vue": "escalier",
+   "hero": "peur"
+  },
+  {
+   "voice": "Mais la loi les limite : huit euros maximum à chaque fois, et quatre-vingts euros par mois.",
+   "regle": {
+    "n": 3,
+    "txt": "8 € max,\n80 € par mois"
+   }
+  },
+  {
+   "voice": "Troisième astuce : si c'est trop cher, change de banque.",
+   "regle": {
+    "n": 4,
+    "txt": "Change de\nbanque"
+   }
+  },
+  {
+   "voice": "Compare d'abord tes frais avec ceux d'une autre banque.",
+   "tel": {
+    "type": "notif",
+    "app": "BANQUE",
+    "titre": "Frais du mois",
+    "texte": "Commission d'intervention · −8,00 € (exemple)",
+    "heure": "09:58",
+    "date": "lundi 30 novembre"
+   }
+  },
+  {
+   "voice": "C'est la nouvelle banque qui s'occupe de tout, gratuitement.",
+   "vue": "station",
+   "hero": "marche"
+  },
+  {
+   "voice": "Elle prévient ton employeur, et tous ceux qui te prélèvent chaque mois.",
+   "vue": "salon",
+   "hero": "debout",
+   "cadre": "pousse"
+  },
+  {
+   "voice": "Et toi, ta banque t'a pris combien cette année ? Écris le chiffre.",
+   "vue": "chambre",
+   "hero": "sonne",
+   "cadre": "gros",
+   "neige": true
+  }
+ ]
+}
