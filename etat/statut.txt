@@ -1,5 +1,0 @@
-diediefer/chat-danse-d has status "KernelWorkerStatus.RUNNING"
-resource  used    remaining  total   refreshAt                  
---------  ------  ---------  ------  -------------------------  
-GPU       14.76h  15.24h     30.00h  2026-12-05T00:00:00+00:00  
-TPU       0.00h   20.00h     20.00h  2026-12-05T00:00:00+00:00  
