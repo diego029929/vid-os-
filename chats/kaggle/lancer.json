@@ -1,9 +1,7 @@
 {
-  "nom": "test-chat-mieux",
+  "nom": "test-chat-mieux-b",
   "slug": "chat-danse-e",
-  "supprimer": [
-    "chat-danse-d"
-  ],
+  "supprimer": [],
   "params": {
     "video": "https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc",
     "image": "https://raw.githubusercontent.com/diego029929/vid-os-/chats/chats/refs/chat-roux-blanc.png",
@@ -12,7 +10,7 @@
     "mode": "replace",
     "garder_son": true,
     "steps": 8,
-    "gguf": "Wan2.2-Animate-14B-Q6_K.gguf",
+    "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf",
     "aire": [
       576,
       1024
