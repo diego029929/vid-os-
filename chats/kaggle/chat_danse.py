@@ -156,15 +156,21 @@ tr = WanAnimateTransformer3DModel.from_single_file(gg, quantization_config=GGUFQ
                                                    config=REPO, subfolder="transformer", torch_dtype=dt)
 pipe = WanAnimatePipeline.from_pretrained(REPO, transformer=tr, text_encoder=None, torch_dtype=dt)
 pipe.vae.to(torch.float32)
-if P.get("lora"):
+loras = [["Kijai/WanVideo_comfy", P["lora"], P["lora_poids"]]] if P.get("lora") else []
+loras += P.get("loras_extra", [])  # ex. LoRA "relight" : le chat prend la lumiere de la piece
+noms, poids = [], []
+for k, (repo, fichier, w_) in enumerate(loras):
     try:
-        lp = hf_hub_download("Kijai/WanVideo_comfy", P["lora"])
-        pipe.load_lora_weights(lp, adapter_name="rapide")
-        pipe.set_adapters(["rapide"], [P["lora_poids"]])
-        log("LoRA rapide chargee", P["lora"])
+        lp = hf_hub_download(repo, fichier)
+        pipe.load_lora_weights(lp, adapter_name=f"l{k}")
+        noms.append(f"l{k}"); poids.append(w_)
+        log("LoRA chargee", fichier, w_)
     except Exception as e:
-        log("LoRA impossible, on garde 12 etapes sans LoRA :", repr(e)[:500])
-        P["steps"] = max(P["steps"], 12)
+        log("LoRA impossible :", fichier, repr(e)[:400])
+        if k == 0:
+            P["steps"] = max(P["steps"], 12)
+if noms:
+    pipe.set_adapters(noms, poids)
 # Le modele (10,6 Go) + les calculs ne tiennent pas dans les 15 Go du T4 :
 # les poids restent en memoire normale et passent sur le GPU bloc par bloc.
 tr.enable_group_offload(onload_device=torch.device("cuda"), offload_device=torch.device("cpu"),
