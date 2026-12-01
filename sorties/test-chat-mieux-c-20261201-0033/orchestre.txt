@@ -1,0 +1,11 @@
+00:20:45 compte kaggle: diediefer
+00:20:46 push: https://www.kaggle.com/code/diediefer/chat-danse-e 
+00:21:46 statut: kernelworkerstatus.running 
+00:23:47 statut: kernelworkerstatus.running 
+00:25:47 statut: kernelworkerstatus.running 
+00:27:47 statut: kernelworkerstatus.running 
+00:29:47 statut: kernelworkerstatus.running 
+00:31:47 statut: kernelworkerstatus.running 
+00:33:47 statut: kernelworkerstatus.error 
+00:33:48 fichiers: ['orchestre.txt', 'journal.txt', 'chat-danse-e.log', 'chat_photo.png']
+00:33:48 FIN statut: kernelworkerstatus.error

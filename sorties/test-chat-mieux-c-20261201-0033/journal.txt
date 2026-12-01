@@ -1,0 +1,16 @@
+[    0s] params {"video": "https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc", "image": "https://raw.githubusercontent.com/diego029929/vid-os-/chats/chats/refs/chat-roux-blanc.png", "debut_s": 0.0, "duree_s": 5.0, "prompt": "a real fluffy ginger and white cat dancing on its hind legs, photorealistic, sharp detailed fur, cat paws, cat proportions, natural lighting matching the room, smooth motion", "steps": 8, "gguf": "Wan2.2-Animate-14B-Q4_K_S.gguf", "aire": [576, 1024], "fps": 30, "seed": 42, "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors", "lora_poids": 1.0, "mode": "replace", "garder_son": true, "image_prompt": "", "logos": [[0, 5.2, 0.0035, 0.4521, 0.3073, 0.0967], [4.8, 9.7, 0.6944, 0.6562, 0.3038, 0.2246]]}
+[    0s] $ nvidia-smi --query-gpu=name,memory.total --format=csv
+[    0s] $ pip install -q -U 'diffusers>=0.36' 'transformers>=4.57,<5' accelerate gguf 'huggingface_hub>=0.34' decord loguru onnxruntime-gpu moviepy imageio-ffmpeg ftfy sentencepiece easydict
+[   41s] $ pip uninstall -y -q torchao || true
+[   43s] $ curl -sL -o /tmp/w/src_full.enc 'https://raw.githubusercontent.com/diego029929/vid-os-/chats-sources/danse-02.mp4.enc'
+[   43s] $ openssl enc -d -aes-256-cbc -pbkdf2 -pass env:CHAT_CLE -in /tmp/w/src_full.enc -out /tmp/w/src_full.mp4
+[   43s] $ curl -sL -o /tmp/w/ref_img 'https://raw.githubusercontent.com/diego029929/vid-os-/chats/chats/refs/chat-roux-blanc.png'
+[   43s] $ ffmpeg -v error -y -ss 0.0 -t 5.0 -i /tmp/w/src_full.mp4 -an -r 30 /tmp/w/src.mp4
+[   47s] $ git clone -q --depth 1 https://github.com/Wan-Video/Wan2.2 /tmp/w/Wan2.2
+[   86s] process_checkpoint ok
+[   86s] $ git clone -q https://github.com/facebookresearch/sam2.git /tmp/w/sam2 && cd /tmp/w/sam2 && git checkout -q 0e78a118995e66bb27d78518c4bd9a3e95b4e266 && SAM2_BUILD_CUDA=0 pip install -q --no-build-isolation -e . && pip install -q hydra-core iopath
+[  436s] pretraitement ok ['src_bg.mp4', 'src_pose.mp4', 'src_mask.mp4', 'src_ref.png', 'src_face.mp4']
+[  438s] zones du pseudo ajoutees au masque 2
+[  485s] gguf telecharge
+[  674s] texte encode
+[  737s] LoRA chargee Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors 1.0
