@@ -1,0 +1,43 @@
+02:02:42 compte kaggle: diediefer
+02:02:43 push: https://www.kaggle.com/code/diediefer/chat-danse-e 
+02:03:43 statut: kernelworkerstatus.running 
+02:05:43 statut: kernelworkerstatus.running 
+02:07:43 statut: kernelworkerstatus.running 
+02:09:43 statut: kernelworkerstatus.running 
+02:11:43 statut: kernelworkerstatus.running 
+02:13:44 statut: kernelworkerstatus.running 
+02:15:44 statut: kernelworkerstatus.running 
+02:17:44 statut: kernelworkerstatus.running 
+02:19:44 statut: kernelworkerstatus.running 
+02:21:44 statut: kernelworkerstatus.running 
+02:23:44 statut: kernelworkerstatus.running 
+02:25:44 statut: kernelworkerstatus.running 
+02:27:44 statut: kernelworkerstatus.running 
+02:29:45 statut: kernelworkerstatus.running 
+02:31:45 statut: kernelworkerstatus.running 
+02:33:45 statut: kernelworkerstatus.running 
+02:35:45 statut: kernelworkerstatus.running 
+02:37:45 statut: kernelworkerstatus.running 
+02:39:45 statut: kernelworkerstatus.running 
+02:41:45 statut: kernelworkerstatus.running 
+02:43:45 statut: kernelworkerstatus.running 
+02:45:46 statut: kernelworkerstatus.running 
+02:47:46 statut: kernelworkerstatus.running 
+02:49:46 statut: kernelworkerstatus.running 
+02:51:46 statut: kernelworkerstatus.running 
+02:53:46 statut: kernelworkerstatus.running 
+02:55:46 statut: kernelworkerstatus.running 
+02:57:46 statut: kernelworkerstatus.running 
+02:59:46 statut: kernelworkerstatus.running 
+03:01:46 statut: kernelworkerstatus.running 
+03:03:46 statut: kernelworkerstatus.running 
+03:05:47 statut: kernelworkerstatus.running 
+03:07:47 statut: kernelworkerstatus.running 
+03:09:47 statut: kernelworkerstatus.running 
+03:11:47 statut: kernelworkerstatus.running 
+03:13:47 statut: kernelworkerstatus.running 
+03:15:47 statut: kernelworkerstatus.running 
+03:17:47 statut: kernelworkerstatus.running 
+03:19:47 statut: kernelworkerstatus.complete 
+03:19:48 fichiers: ['orchestre.txt', 'journal.txt', 'chat.mp4.enc', 'chat-danse-e.log', 'chat_photo.png']
+03:19:48 FIN statut: kernelworkerstatus.complete
