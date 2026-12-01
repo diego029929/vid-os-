@@ -1,5 +1,5 @@
 {
-  "nom": "test-chat-mieux-b",
+  "nom": "test-chat-mieux-c",
   "slug": "chat-danse-e",
   "supprimer": [],
   "params": {
@@ -17,13 +17,6 @@
     ],
     "prompt": "a real fluffy ginger and white cat dancing on its hind legs, photorealistic, sharp detailed fur, cat paws, cat proportions, natural lighting matching the room, smooth motion",
     "lora": "Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors",
-    "loras_extra": [
-      [
-        "Kijai/WanVideo_comfy",
-        "LoRAs/Wan22_relight/WanAnimate_relight_lora_fp16.safetensors",
-        1.0
-      ]
-    ],
     "logos": [
       [
         0,
